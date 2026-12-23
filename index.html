@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b5e20">
+<title>حساب الفلاح | Hisab Al-Falah Maroc</title>
+<meta name="description" content="تطبيق مغربي بالدارجة لحساب التكاليف ونقطة التعادل والربح قبل البيع، وتتبع الماء والمهام اليومية.">
+<style>
+:root{--g:#1b5e20;--g2:#2e7d32;--sand:#f6f1e3;--card:#fff;--ink:#20301f;--mut:#68766a;--line:#dfe7dc;--red:#b71c1c;--amber:#ef6c00;--ok:#1b5e20}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#e8f3e2,var(--sand) 320px);color:var(--ink)}
+header{padding:22px 16px 12px;text-align:center}h1{margin:0;font-size:2rem;color:var(--g)}.sub{color:var(--mut);margin:6px 0 0}.badge{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-block:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px}
+nav button{flex:1;min-width:105px;border:0;border-radius:12px;padding:12px 8px;background:#eef5ea;font:inherit;font-weight:700;cursor:pointer}nav button.on{background:var(--g);color:#fff}
+main{max-width:980px;margin:auto;padding:14px 12px 40px}section{display:none}section.on{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px rgba(27,94,32,.07)}
+h2{margin:0 0 8px;color:var(--g)}h3{color:var(--g)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f1f7ee;border-radius:14px;padding:13px}.stat b{display:block;font-size:1.25rem;margin-top:4px}.stat span{color:var(--mut);font-size:.9rem}
+label{display:block;font-weight:700;margin:10px 0 4px}input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.btn{background:var(--g2);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;margin-top:12px}.btn.alt{background:#fff;color:var(--g);border:1.5px solid var(--g2)}.btn.danger{background:var(--red)}.small{padding:7px 11px;margin:0;font-size:.9rem}
+.decision{border-radius:16px;padding:16px;font-size:1.12rem;font-weight:800;line-height:1.7}.bad{background:#fdecea;color:var(--red)}.warn{background:#fff3e0;color:#8d4a00}.good{background:#e7f5e9;color:var(--ok)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}.neg{color:var(--red);font-weight:800}.pos{color:var(--ok);font-weight:800}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px;margin:8px 0;background:#fff}.item small{color:var(--mut);display:block}.done{text-decoration:line-through;color:var(--mut)}
+progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{border:1.5px solid var(--g2);background:#fff;color:var(--g);border-radius:999px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer}.note{color:var(--mut);line-height:1.8}footer{text-align:center;color:var(--mut);padding:20px}
+@media print{nav,.no-print{display:none!important}section{display:block!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌱 حساب الفلاح</h1>
+<p class="sub">اعرف التكاليف والربح قبل ما تبيع — بالدارجة، وبدرهم مغربي</p>
+<span class="badge">كيحفظ في الهاتف · كيخدم بلا إنترنت بعد أول تحميل</span>
+</header>
+<nav class="no-print">
+<button data-tab="today" class="on">☀️ اليوم</button>
+<button data-tab="calc">🧮 حاسبة الربح</button>
+<button data-tab="water">💧 الماء</button>
+<button data-tab="tasks">✅ مهام اليوم</button>
+<button data-tab="exp">🧾 المصاريف</button>
+</nav>
+<main>
+<section id="today" class="on">
+<div class="card"><h2>ملخص اليوم</h2><div id="decisionToday" class="decision good"></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span>مجموع التكاليف</span><b id="sCost">—</b></div>
+<div class="stat"><span>الدخل المتوقع بعد العمولة</span><b id="sRev">—</b></div>
+<div class="stat"><span>الربح الصافي المتوقع</span><b id="sProfit">—</b></div>
+<div class="stat"><span>ثمن التعادل للكيلو</span><b id="sBreak">—</b></div>
+<div class="stat"><span>الماء هاد الشهر</span><b id="sWater">—</b></div>
+<div class="stat"><span>مهام اليوم</span><b id="sTasks">—</b></div>
+</div></div>
+<div class="card"><h2>قبل ما تقرر اليوم</h2><ul class="tips">
+<li>قارن الثمن مع ثمن التعادل، ماشي غير مع ثمن السوق.</li>
+<li>سول على الأقل جوج مشترين قبل ما تبيع.</li>
+<li>دخل النقل والعمولة والضياع في الحساب.</li>
+<li>قبل السقي، شوف رطوبة التربة بيدك أو بمجس.</li>
+<li>سجل كل مصروف في نفس النهار باش ما يتنساش.</li></ul></div>
+</section>
+
+<section id="calc">
+<div class="card"><h2>🧮 حاسبة التكاليف والربح</h2>
+<p class="note">الأمثلة تقريبية غير للبداية — بدل الأرقام بأرقام ضيعتك الحقيقية.</p>
+<div class="presets no-print">
+<button data-preset="tomato">🍅 طماطم</button><button data-preset="potato">🥔 بطاطس</button>
+<button data-preset="wheat">🌾 قمح</button><button data-preset="olive">🫒 زيتون</button></div>
+<div class="two">
+<div><label>المحصول</label><input id="crop" type="text"></div>
+<div><label>المساحة (هكتار)</label><input id="area" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label>البذور / الشتلات (درهم)</label><input id="seed" type="number" min="0" inputmode="decimal"></div>
+<div><label>الأسمدة (درهم)</label><input id="fert" type="number" min="0" inputmode="decimal"></div>
+<div><label>المعالجة والأدوية (درهم)</label><input id="treat" type="number" min="0" inputmode="decimal"></div>
+<div><label>اليد العاملة (درهم)</label><input id="labor" type="number" min="0" inputmode="decimal"></div>
+<div><label>الماء والسقي (درهم)</label><input id="irr" type="number" min="0" inputmode="decimal"></div>
+<div><label>النقل للسوق (درهم)</label><input id="trans" type="number" min="0" inputmode="decimal"></div>
+<div><label>مصاريف أخرى (درهم)</label><input id="other" type="number" min="0" inputmode="decimal"></div>
+<div><label>الإنتاج المتوقع (كيلو)</label><input id="yield" type="number" min="0" inputmode="decimal"></div>
+<div><label>ثمن البيع المتوقع (درهم/كيلو)</label><input id="price" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label>عمولة السوق (%)</label><input id="comm" type="number" min="0" max="100" inputmode="decimal"></div>
+<div><label>الضياع المتوقع (%)</label><input id="loss" type="number" min="0" max="100" inputmode="decimal"></div>
+</div></div>
+<div class="card"><div id="decision" class="decision good"></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span>مجموع التكاليف</span><b id="rCost"></b></div>
+<div class="stat"><span>الكيلوات القابلة للبيع</span><b id="rSell"></b></div>
+<div class="stat"><span>تكلفة الكيلو</span><b id="rKg"></b></div>
+<div class="stat"><span>ثمن التعادل (درهم/كيلو)</span><b id="rBreak"></b></div>
+<div class="stat"><span>إنتاج التعادل (كيلو)</span><b id="rBreakY"></b></div>
+<div class="stat"><span>الدخل بعد العمولة</span><b id="rRev"></b></div>
+<div class="stat"><span>الربح / الخسارة</span><b id="rProfit"></b></div>
+<div class="stat"><span>هامش الربح</span><b id="rMargin"></b></div>
+<div class="stat"><span>الربح في الهكتار</span><b id="rHa"></b></div>
+</div>
+<h3>إلا تبدل ثمن البيع؟</h3>
+<table><thead><tr><th>الثمن</th><th>الربح الصافي</th></tr></thead><tbody id="scenarios"></tbody></table>
+</div></section>
+
+<section id="water">
+<div class="card"><h2>💧 تتبع الماء</h2>
+<div class="two">
+<div><label>التاريخ</label><input id="wDate" type="date"></div>
+<div><label>المصدر</label><select id="wSrc"><option>بير</option><option>ساقية</option><option>شبكة الري</option><option>مطر</option><option>أخرى</option></select></div>
+<div><label>المدة (ساعات)</label><input id="wHours" type="number" min="0" step="0.1" inputmode="decimal"></div>
+<div><label>الكمية (م³)</label><input id="wQty" type="number" min="0" step="0.1" inputmode="decimal"></div>
+<div><label>التكلفة (درهم)</label><input id="wCost" type="number" min="0" inputmode="decimal"></div>
+<div><label>ملاحظة</label><input id="wNote" type="text" placeholder="مثال: سقي القطعة الشمالية"></div>
+</div><button class="btn no-print" id="addWater">➕ زيد تسجيل الماء</button></div>
+<div class="card"><h3>مجموع الماء</h3><div class="grid">
+<div class="stat"><span>هاد الشهر (م³)</span><b id="wMonth"></b></div>
+<div class="stat"><span>المجموع الكلي (م³)</span><b id="wAll"></b></div>
+<div class="stat"><span>تكلفة الماء الكلية</span><b id="wMoney"></b></div>
+<div class="stat"><span>م³ في الهكتار (هاد الشهر)</span><b id="wHa"></b></div></div>
+<label>الهدف الشهري الأقصى (م³) — اختياري</label><input id="wTarget" type="number" min="0" inputmode="decimal">
+<p id="wWarn" class="note"></p><div id="waterList"></div></div>
+</section>
+
+<section id="tasks">
+<div class="card"><h2>✅ قرارات ومهام اليوم</h2>
+<div class="two"><div><label>المهمة</label><input id="tText" type="text" placeholder="مثال: نعيط لجوج مشترين ونقارن الثمن"></div>
+<div><label>الأولوية</label><select id="tPri"><option>عالية</option><option>متوسطة</option><option>منخفضة</option></select></div></div>
+<button class="btn no-print" id="addTask">➕ زيد مهمة</button>
+<p id="taskProgText" class="note"></p><progress id="taskProg" value="0" max="100"></progress>
+<div id="taskList"></div></div>
+<div class="card"><h3>نصائح قرار سريع</h3><ul class="tips">
+<li>إلا كان الثمن تحت التعادل: تفاوض، نقص النقل، أو بيع على دفعات إلا كان المحصول يتحمل.</li>
+<li>إلا قرب وقت الحصاد: أكد النقل والمشتري قبل ما تقطع.</li>
+<li>سقي في الصباح بكري أو العشية باش ينقص التبخر.</li>
+<li>أي مصروف بلا تسجيل كيخلي الربح يبان أكبر من الحقيقة.</li></ul></div>
+</section>
+
+<section id="exp">
+<div class="card"><h2>🧾 سجل المصاريف</h2>
+<div class="two">
+<div><label>التاريخ</label><input id="eDate" type="date"></div>
+<div><label>النوع</label><select id="eCat"><option>بذور</option><option>أسمدة</option><option>معالجة</option><option>يد عاملة</option><option>ماء وسقي</option><option>نقل</option><option>أخرى</option></select></div>
+<div><label>المبلغ (درهم)</label><input id="eAmt" type="number" min="0" inputmode="decimal"></div>
+<div><label>ملاحظة</label><input id="eNote" type="text"></div></div>
+<button class="btn no-print" id="addExp">➕ زيد مصروف</button></div>
+<div class="card"><h3>المجموع حسب النوع</h3><div id="expTotals" class="grid"></div><div id="expList"></div></div>
+</section>
+
+<div class="card no-print"><h2>الحفظ والنسخ الاحتياطي</h2>
+<p class="note">كلشي كيتحفظ تلقائياً في هاد الجهاز. صدر نسخة JSON مرة مرة، وطبع الملخص إلا بغيتي تشاركو.</p>
+<button class="btn alt" id="exportBtn">⬇️ تصدير نسخة JSON</button>
+<button class="btn alt" id="printBtn">🖨️ طباعة الملخص</button>
+<button class="btn danger" id="resetBtn">🗑️ مسح كلشي</button></div>
+</main>
+<footer>حساب الفلاح — نسخة أولى للفلاح المغربي 🇲🇦</footer>
+<script>
+const KEY='hisab-alfalah-v1';
+const presets={
+ tomato:{crop:'طماطم',area:1,seed:8000,fert:12000,treat:6000,labor:15000,irr:8000,trans:5000,other:3000,yield:40000,price:3.5,comm:5,loss:10},
+ potato:{crop:'بطاطس',area:1,seed:14000,fert:9000,treat:5000,labor:11000,irr:7000,trans:4500,other:2500,yield:30000,price:3,comm:5,loss:8},
+ wheat:{crop:'قمح',area:1,seed:1800,fert:2500,treat:700,labor:1500,irr:1200,trans:800,other:600,yield:3500,price:3.2,comm:2,loss:3},
+ olive:{crop:'زيتون',area:1,seed:0,fert:3500,treat:1800,labor:6000,irr:4000,trans:1500,other:1200,yield:6000,price:6,comm:3,loss:5}};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S)S={calc:Object.assign({},presets.tomato),water:[],tasks:[{id:Date.now(),text:'نقارن ثمن البيع مع ثمن التعادل',pri:'عالية',done:false},{id:Date.now()+1,text:'نشوف رطوبة التربة قبل السقي',pri:'متوسطة',done:false}],exp:[],wTarget:''};
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('fr-MA',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+const mad=n=>fmt(n)+' درهم';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+const fields=['crop','area','seed','fert','treat','labor','irr','trans','other','yield','price','comm','loss'];
+function loadCalc(){fields.forEach(f=>$(f).value=S.calc[f]??'');$('wTarget').value=S.wTarget||''}
+fields.forEach(f=>$(f).addEventListener('input',()=>{S.calc[f]=f==='crop'?$(f).value:num($(f).value);save();render()}));
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{S.calc=Object.assign({},presets[b.dataset.preset]);save();loadCalc();render()});
+function calc(){const c=S.calc,cost=['seed','fert','treat','labor','irr','trans','other'].reduce((a,f)=>a+num(c[f]),0);
+ const sell=num(c.yield)*(1-Math.min(num(c.loss),100)/100),commF=1-Math.min(num(c.comm),100)/100;
+ const rev=sell*num(c.price)*commF,profit=rev-cost;
+ const br=(sell>0&&commF>0)?cost/(sell*commF):NaN;
+ const brY=(num(c.price)>0&&commF>0&&num(c.loss)<100)?cost/(num(c.price)*commF*(1-num(c.loss)/100)):NaN;
+ return{cost,sell,rev,profit,br,brY,kg:sell>0?cost/sell:NaN,margin:rev>0?profit/rev*100:NaN,ha:num(c.area)>0?profit/num(c.area):NaN,commF}}
+function decision(r){const p=num(S.calc.price);
+ if(!isFinite(r.br)||p<=0)return['warn','دخل الإنتاج وثمن البيع باش يبان القرار.'];
+ if(p<r.br)return['bad','🔴 ما تبيعش بهاد الثمن إلا مضطر — غادي تخسر. خاصك على الأقل '+fmt(r.br,2)+' درهم/كيلو باش تتعادل.'];
+ if(p<r.br*1.10)return['warn','🟠 الثمن قريب من التعادل ('+fmt(r.br,2)+' درهم/كيلو) — تفاوض وحاول تزيد قبل ما تبيع.'];
+ return['good','🟢 الثمن مزيان مقارنة مع التكاليف. ثمن التعادل هو '+fmt(r.br,2)+' درهم/كيلو.']}
+function render(){const r=calc(),d=decision(r);
+ ['decision','decisionToday'].forEach(id=>{$(id).className='decision '+d[0];$(id).textContent=d[1]});
+ $('sCost').textContent=mad(r.cost);$('sRev').textContent=mad(r.rev);$('sProfit').textContent=mad(r.profit);$('sBreak').textContent=isFinite(r.br)?fmt(r.br,2)+' درهم':'—';
+ $('rCost').textContent=mad(r.cost);$('rSell').textContent=fmt(r.sell)+' كيلو';$('rKg').textContent=isFinite(r.kg)?fmt(r.kg,2)+' درهم':'—';
+ $('rBreak').textContent=isFinite(r.br)?fmt(r.br,2):'—';$('rBreakY').textContent=isFinite(r.brY)?fmt(r.brY)+' كيلو':'—';
+ $('rRev').textContent=mad(r.rev);$('rProfit').textContent=mad(r.profit);$('rProfit').className=r.profit<0?'neg':'pos';
+ $('rMargin').textContent=isFinite(r.margin)?fmt(r.margin,1)+'٪':'—';$('rHa').textContent=isFinite(r.ha)?mad(r.ha):'—';
+ $('scenarios').innerHTML=[-20,-10,0,10,20].map(pc=>{const p=num(S.calc.price)*(1+pc/100),pr=r.sell*p*r.commF-r.cost;
+  return '<tr><td>'+fmt(p,2)+' درهم/كيلو ('+(pc>0?'+':'')+pc+'٪)</td><td class="'+(pr<0?'neg':'pos')+'">'+mad(pr)+'</td></tr>'}).join('');
+ renderWater();renderTasks();renderExp()}
+const today=()=>new Date().toISOString().slice(0,10);
+$('wDate').value=today();$('eDate').value=today();
+$('addWater').onclick=()=>{if(num($('wQty').value)<=0&&num($('wHours').value)<=0){alert('دخل كمية الماء أو مدة السقي');return}
+ S.water.unshift({id:Date.now(),date:$('wDate').value||today(),src:$('wSrc').value,hours:num($('wHours').value),qty:num($('wQty').value),cost:num($('wCost').value),note:$('wNote').value});
+ $('wHours').value=$('wQty').value=$('wCost').value=$('wNote').value='';save();render()};
+$('wTarget').addEventListener('input',()=>{S.wTarget=num($('wTarget').value)||'';save();renderWater()});
+function renderWater(){const m=today().slice(0,7),month=S.water.filter(w=>(w.date||'').startsWith(m));
+ const mq=month.reduce((a,w)=>a+num(w.qty),0),aq=S.water.reduce((a,w)=>a+num(w.qty),0),mc=S.water.reduce((a,w)=>a+num(w.cost),0);
+ $('wMonth').textContent=fmt(mq,1);$('wAll').textContent=fmt(aq,1);$('wMoney').textContent=mad(mc);
+ $('wHa').textContent=num(S.calc.area)>0?fmt(mq/num(S.calc.area),1):'—';$('sWater').textContent=fmt(mq,1)+' م³';
+ $('wWarn').textContent=(S.wTarget&&mq>num(S.wTarget))?'⚠️ فتي الهدف الشهري ديال الماء ('+fmt(num(S.wTarget))+' م³). راجع السقي والتسربات.':'';
+ $('waterList').innerHTML=S.water.length?S.water.map(w=>'<div class="item"><div><b>'+esc(w.src)+' — '+fmt(num(w.qty),1)+' م³</b><small>'+esc(w.date)+' · '+fmt(num(w.hours),1)+' ساعة · '+mad(num(w.cost))+(w.note?' · '+esc(w.note):'')+'</small></div><button class="btn danger small" data-del-water="'+w.id+'">حذف</button></div>').join(''):'<p class="note">ما كاين حتى تسجيل ماء بعد.</p>';
+ document.querySelectorAll('[data-del-water]').forEach(b=>b.onclick=()=>{S.water=S.water.filter(w=>w.id!=b.dataset.delWater);save();render()})}
+$('addTask').onclick=()=>{const t=$('tText').value.trim();if(!t){alert('كتب المهمة أولاً');return}
+ S.tasks.unshift({id:Date.now(),text:t,pri:$('tPri').value,done:false});$('tText').value='';save();render()};
+function renderTasks(){const done=S.tasks.filter(t=>t.done).length,total=S.tasks.length;
+ $('sTasks').textContent=done+' / '+total;$('taskProg').value=total?done/total*100:0;
+ $('taskProgText').textContent=total?('كملتي '+done+' من '+total+' مهام'):'ما كاينة حتى مهمة.';
+ $('taskList').innerHTML=S.tasks.map(t=>'<div class="item"><label style="margin:0;font-weight:600"><input type="checkbox" style="width:auto" data-task="'+t.id+'" '+(t.done?'checked':'')+'> <span class="'+(t.done?'done':'')+'">'+esc(t.text)+'</span><small>أولوية: '+esc(t.pri)+'</small></label><button class="btn danger small" data-del-task="'+t.id+'">حذف</button></div>').join('');
+ document.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{const t=S.tasks.find(x=>x.id==c.dataset.task);if(t)t.done=c.checked;save();render()});
+ document.querySelectorAll('[data-del-task]').forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>t.id!=b.dataset.delTask);save();render()})}
+$('addExp').onclick=()=>{if(num($('eAmt').value)<=0){alert('دخل مبلغ المصروف');return}
+ S.exp.unshift({id:Date.now(),date:$('eDate').value||today(),cat:$('eCat').value,amt:num($('eAmt').value),note:$('eNote').value});
+ $('eAmt').value=$('eNote').value='';save();render()};
+function renderExp(){const by={};S.exp.forEach(e=>by[e.cat]=(by[e.cat]||0)+num(e.amt));
+ const total=S.exp.reduce((a,e)=>a+num(e.amt),0);
+ $('expTotals').innerHTML='<div class="stat"><span>المجموع الكلي</span><b>'+mad(total)+'</b></div>'+Object.keys(by).map(k=>'<div class="stat"><span>'+esc(k)+'</span><b>'+mad(by[k])+'</b></div>').join('');
+ $('expList').innerHTML=S.exp.length?S.exp.map(e=>'<div class="item"><div><b>'+esc(e.cat)+' — '+mad(num(e.amt))+'</b><small>'+esc(e.date)+(e.note?' · '+esc(e.note):'')+'</small></div><button class="btn danger small" data-del-exp="'+e.id+'">حذف</button></div>').join(''):'<p class="note">ما كاين حتى مصروف مسجل بعد.</p>';
+ document.querySelectorAll('[data-del-exp]').forEach(b=>b.onclick=()=>{S.exp=S.exp.filter(e=>e.id!=b.dataset.delExp);save();render()})}
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='hisab-alfalah-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('printBtn').onclick=()=>window.print();
+$('resetBtn').onclick=()=>{if(confirm('متأكد بغيتي تمسح كلشي؟')){localStorage.removeItem(KEY);location.reload()}};
+loadCalc();render();
+</script>
+</body>
+</html>
