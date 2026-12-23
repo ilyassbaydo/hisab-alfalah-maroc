@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b5e20">
 <title>حساب الفلاح | Hisab Al-Falah Maroc</title>
-<meta name="description" content="تطبيق مغربي بالدارجة لحساب التكاليف ونقطة التعادل والربح قبل البيع، وتتبع الماء والمهام اليومية.">
+<meta name="description" content="تطبيق مغربي بالدارجة لحساب التكاليف ونقطة التعادل والربح قبل البيع، وتتبع المواسم والمصاريف والماء والمهام اليومية.">
 <style>
 :root{--g:#1b5e20;--g2:#2e7d32;--sand:#f6f1e3;--card:#fff;--ink:#20301f;--mut:#68766a;--line:#dfe7dc;--red:#b71c1c;--amber:#ef6c00;--ok:#1b5e20}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#e8f3e2,var(--sand) 320px);color:var(--ink)}
 header{padding:22px 16px 12px;text-align:center}h1{margin:0;font-size:2rem;color:var(--g)}.sub{color:var(--mut);margin:6px 0 0}.badge{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;margin-top:10px}
 nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-block:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px}
-nav button{flex:1;min-width:105px;border:0;border-radius:12px;padding:12px 8px;background:#eef5ea;font:inherit;font-weight:700;cursor:pointer}nav button.on{background:var(--g);color:#fff}
+nav button{flex:1;min-width:96px;border:0;border-radius:12px;padding:12px 8px;background:#eef5ea;font:inherit;font-weight:700;cursor:pointer}nav button.on{background:var(--g);color:#fff}
 main{max-width:980px;margin:auto;padding:14px 12px 40px}section{display:none}section.on{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px rgba(27,94,32,.07)}
 h2{margin:0 0 8px;color:var(--g)}h3{color:var(--g)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f1f7ee;border-radius:14px;padding:13px}.stat b{display:block;font-size:1.25rem;margin-top:4px}.stat span{color:var(--mut);font-size:.9rem}
 label{display:block;font-weight:700;margin:10px 0 4px}input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.two{grid-template-columns:1fr}}
@@ -20,6 +20,11 @@ label{display:block;font-weight:700;margin:10px 0 4px}input,select{width:100%;pa
 table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}.neg{color:var(--red);font-weight:800}.pos{color:var(--ok);font-weight:800}
 .item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px;margin:8px 0;background:#fff}.item small{color:var(--mut);display:block}.done{text-decoration:line-through;color:var(--mut)}
 progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{border:1.5px solid var(--g2);background:#fff;color:var(--g);border-radius:999px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer}.note{color:var(--mut);line-height:1.8}footer{text-align:center;color:var(--mut);padding:20px}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.85rem;font-weight:800;color:#fff}.bar-row{display:grid;grid-template-columns:118px 1fr 92px;gap:8px;align-items:center;margin:9px 0}.bar-track{height:16px;background:#edf3ea;border-radius:999px;overflow:hidden}.bar-fill{height:100%;border-radius:999px;min-width:2px;transition:width .4s}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:auto}.donut-in{width:88px;height:88px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;padding:6px;font-size:.9rem}
+.legend{flex:1;min-width:190px}.legend div{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:6px}
+.cols{display:flex;align-items:end;gap:8px;min-height:130px;padding-top:10px}.col{flex:1;text-align:center;font-size:.78rem;color:var(--mut)}.col i{display:block;margin:0 auto 6px;width:70%;max-width:44px;background:linear-gradient(180deg,#66bb6a,var(--g2));border-radius:8px 8px 3px 3px;min-height:3px}.col.blue i{background:linear-gradient(180deg,#4fc3f7,#0277bd)}
+.goal{margin:14px 0}.goal-head{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:5px}input:focus,select:focus,button:focus-visible{outline:3px solid #a5d6a7;outline-offset:1px}.season-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 @media print{nav,.no-print{display:none!important}section{display:block!important}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
@@ -27,14 +32,15 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <header>
 <h1>🌱 حساب الفلاح</h1>
 <p class="sub">اعرف التكاليف والربح قبل ما تبيع — بالدارجة، وبدرهم مغربي</p>
-<span class="badge">كيحفظ في الهاتف · كيخدم بلا إنترنت بعد أول تحميل</span>
+<span class="badge">مواسم · مصاريف بالرسوم · أهداف الماء · كيحفظ في الهاتف</span>
 </header>
 <nav class="no-print">
 <button data-tab="today" class="on">☀️ اليوم</button>
 <button data-tab="calc">🧮 حاسبة الربح</button>
+<button data-tab="seasons">🌦️ المواسم</button>
+<button data-tab="exp">🧾 المصاريف</button>
 <button data-tab="water">💧 الماء</button>
 <button data-tab="tasks">✅ مهام اليوم</button>
-<button data-tab="exp">🧾 المصاريف</button>
 </nav>
 <main>
 <section id="today" class="on">
@@ -44,15 +50,18 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div class="stat"><span>الدخل المتوقع بعد العمولة</span><b id="sRev">—</b></div>
 <div class="stat"><span>الربح الصافي المتوقع</span><b id="sProfit">—</b></div>
 <div class="stat"><span>ثمن التعادل للكيلو</span><b id="sBreak">—</b></div>
+<div class="stat"><span>الموسم الجاري</span><b id="sSeason">—</b></div>
+<div class="stat"><span>مصاريف هاد الشهر</span><b id="sExpMonth">—</b></div>
 <div class="stat"><span>الماء هاد الشهر</span><b id="sWater">—</b></div>
+<div class="stat"><span>من هدف الماء الشهري</span><b id="sWaterGoal">—</b></div>
 <div class="stat"><span>مهام اليوم</span><b id="sTasks">—</b></div>
-</div></div>
+</div><p id="seasonToday" class="note"></p></div>
 <div class="card"><h2>قبل ما تقرر اليوم</h2><ul class="tips">
 <li>قارن الثمن مع ثمن التعادل، ماشي غير مع ثمن السوق.</li>
 <li>سول على الأقل جوج مشترين قبل ما تبيع.</li>
 <li>دخل النقل والعمولة والضياع في الحساب.</li>
-<li>قبل السقي، شوف رطوبة التربة بيدك أو بمجس.</li>
-<li>سجل كل مصروف في نفس النهار باش ما يتنساش.</li></ul></div>
+<li>قبل السقي، شوف رطوبة التربة بيدك أو بمجس، وقارن مع هدف الماء.</li>
+<li>سجل كل مصروف في نفس النهار، وربطو بالموسم ديالو باش ما يتنساش.</li></ul></div>
 </section>
 
 <section id="calc">
@@ -60,7 +69,8 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <p class="note">الأمثلة تقريبية غير للبداية — بدل الأرقام بأرقام ضيعتك الحقيقية.</p>
 <div class="presets no-print">
 <button data-preset="tomato">🍅 طماطم</button><button data-preset="potato">🥔 بطاطس</button>
-<button data-preset="wheat">🌾 قمح</button><button data-preset="olive">🫒 زيتون</button></div>
+<button data-preset="wheat">🌾 قمح</button><button data-preset="olive">🫒 زيتون</button>
+<button data-preset="onion">🧅 بصل</button><button data-preset="carrot">🥕 جزر</button></div>
 <div class="two">
 <div><label>المحصول</label><input id="crop" type="text"></div>
 <div><label>المساحة (هكتار)</label><input id="area" type="number" min="0" step="0.01" inputmode="decimal"></div>
@@ -92,6 +102,53 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <table><thead><tr><th>الثمن</th><th>الربح الصافي</th></tr></thead><tbody id="scenarios"></tbody></table>
 </div></section>
 
+<section id="seasons">
+<div class="card"><h2>🌦️ مواسم الزراعة</h2>
+<p class="note">سجل كل موسم بوحدو: المحصول، البداية، النهاية المتوقعة، والمساحة. غادي يبان ليك شحال بقى للحصاد وشحال داز من الموسم.</p>
+<div class="presets no-print">
+<button data-season-template="autumn">🍂 موسم الخريف والشتاء</button>
+<button data-season-template="spring">🌸 موسم الربيع</button>
+<button data-season-template="summer">☀️ موسم الصيف</button></div>
+<div class="two">
+<div><label>سمية الموسم</label><input id="seName" type="text" placeholder="مثال: طماطم 2026-2027"></div>
+<div><label>المحصول</label><input id="seCrop" type="text" placeholder="مثال: طماطم"></div>
+<div><label>تاريخ الزرع / البداية</label><input id="seStart" type="date"></div>
+<div><label>تاريخ الحصاد المتوقع</label><input id="seEnd" type="date"></div>
+<div><label>المساحة (هكتار)</label><input id="seArea" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label>الإنتاج المتوقع (كيلو)</label><input id="seYield" type="number" min="0" inputmode="decimal"></div>
+<div><label>الحالة</label><select id="seStatus"><option>مخطط</option><option selected>جاري</option><option>محصود</option></select></div>
+<div><label>ملاحظة</label><input id="seNote" type="text" placeholder="مثال: القطعة الشمالية"></div>
+</div><button class="btn no-print" id="addSeason">➕ زيد موسم</button></div>
+<div class="card"><h3>ملخص المواسم</h3><div class="grid">
+<div class="stat"><span>مواسم جارية</span><b id="seActive">—</b></div>
+<div class="stat"><span>مجموع المواسم</span><b id="seTotal">—</b></div>
+<div class="stat"><span>مساحة المواسم الجارية (هكتار)</span><b id="seAreaSum">—</b></div>
+<div class="stat"><span>إنتاج متوقع ماشي محصود (كيلو)</span><b id="seYieldSum">—</b></div>
+</div><div id="seasonList" style="margin-top:12px"></div></div>
+</section>
+
+<section id="exp">
+<div class="card"><h2>🧾 سجل المصاريف</h2>
+<div class="two">
+<div><label>التاريخ</label><input id="eDate" type="date"></div>
+<div><label>النوع</label><select id="eCat"><option>بذور</option><option>أسمدة</option><option>معالجة</option><option>يد عاملة</option><option>ماء وسقي</option><option>نقل</option><option>وقود وطاقة</option><option>كراء الأرض</option><option>تغليف</option><option>إصلاح وصيانة</option><option>تسويق</option><option>أخرى</option></select></div>
+<div><label>المبلغ (درهم)</label><input id="eAmt" type="number" min="0" inputmode="decimal"></div>
+<div><label>الموسم (اختياري)</label><select id="eSeason"><option value="">بلا موسم</option></select></div>
+<div><label>ملاحظة</label><input id="eNote" type="text"></div></div>
+<button class="btn no-print" id="addExp">➕ زيد مصروف</button></div>
+<div class="card"><h3>📊 فين كيمشيو الفلوس؟ حسب النوع</h3>
+<div class="donut-wrap"><div class="donut" id="expDonut"><div class="donut-in" id="expDonutIn">—</div></div><div class="legend" id="expLegend"></div></div>
+<div id="expBars" style="margin-top:14px"></div>
+<h3>المصاريف في آخر 6 شهور (درهم)</h3><div class="cols" id="expMonths"></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span>المجموع الكلي</span><b id="expTotal">—</b></div>
+<div class="stat"><span>هاد الشهر</span><b id="expMonth">—</b></div>
+<div class="stat"><span>أكبر نوع مصروف</span><b id="expTop">—</b></div>
+<div class="stat"><span>متوسط كل مصروف</span><b id="expAvg">—</b></div>
+</div></div>
+<div class="card"><h3>المجموع حسب النوع</h3><div id="expTotals" class="grid"></div><div id="expList"></div></div>
+</section>
+
 <section id="water">
 <div class="card"><h2>💧 تتبع الماء</h2>
 <div class="two">
@@ -104,11 +161,21 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 </div><button class="btn no-print" id="addWater">➕ زيد تسجيل الماء</button></div>
 <div class="card"><h3>مجموع الماء</h3><div class="grid">
 <div class="stat"><span>هاد الشهر (م³)</span><b id="wMonth"></b></div>
+<div class="stat"><span>آخر 7 أيام (م³)</span><b id="wWeek"></b></div>
 <div class="stat"><span>المجموع الكلي (م³)</span><b id="wAll"></b></div>
 <div class="stat"><span>تكلفة الماء الكلية</span><b id="wMoney"></b></div>
-<div class="stat"><span>م³ في الهكتار (هاد الشهر)</span><b id="wHa"></b></div></div>
-<label>الهدف الشهري الأقصى (م³) — اختياري</label><input id="wTarget" type="number" min="0" inputmode="decimal">
-<p id="wWarn" class="note"></p><div id="waterList"></div></div>
+<div class="stat"><span>م³ في الهكتار (هاد الشهر)</span><b id="wHa"></b></div>
+<div class="stat"><span>توقع آخر الشهر (م³)</span><b id="wForecast">—</b></div></div>
+<h3>🎯 أهداف الماء</h3>
+<div class="two">
+<div><label>الهدف الشهري الأقصى (م³)</label><input id="wTarget" type="number" min="0" inputmode="decimal" placeholder="مثال: 2000"></div>
+<div><label>الهدف الأسبوعي الأقصى (م³)</label><input id="wGoalWeek" type="number" min="0" inputmode="decimal" placeholder="مثال: 500"></div>
+</div>
+<div class="goal"><div class="goal-head"><span>هدف هاد الشهر</span><span id="wGoalMonthText">—</span></div><div class="bar-track"><div class="bar-fill" id="wGoalMonthBar" style="width:0;background:#0277bd"></div></div></div>
+<div class="goal"><div class="goal-head"><span>هدف آخر 7 أيام</span><span id="wGoalWeekText">—</span></div><div class="bar-track"><div class="bar-fill" id="wGoalWeekBar" style="width:0;background:#0277bd"></div></div></div>
+<p id="wWarn" class="note"></p>
+<h3>الماء في آخر 7 أيام (م³)</h3><div class="cols" id="wWeekChart"></div>
+<div id="waterList" style="margin-top:12px"></div></div>
 </section>
 
 <section id="tasks">
@@ -125,33 +192,28 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <li>أي مصروف بلا تسجيل كيخلي الربح يبان أكبر من الحقيقة.</li></ul></div>
 </section>
 
-<section id="exp">
-<div class="card"><h2>🧾 سجل المصاريف</h2>
-<div class="two">
-<div><label>التاريخ</label><input id="eDate" type="date"></div>
-<div><label>النوع</label><select id="eCat"><option>بذور</option><option>أسمدة</option><option>معالجة</option><option>يد عاملة</option><option>ماء وسقي</option><option>نقل</option><option>أخرى</option></select></div>
-<div><label>المبلغ (درهم)</label><input id="eAmt" type="number" min="0" inputmode="decimal"></div>
-<div><label>ملاحظة</label><input id="eNote" type="text"></div></div>
-<button class="btn no-print" id="addExp">➕ زيد مصروف</button></div>
-<div class="card"><h3>المجموع حسب النوع</h3><div id="expTotals" class="grid"></div><div id="expList"></div></div>
-</section>
-
 <div class="card no-print"><h2>الحفظ والنسخ الاحتياطي</h2>
-<p class="note">كلشي كيتحفظ تلقائياً في هاد الجهاز. صدر نسخة JSON مرة مرة، وطبع الملخص إلا بغيتي تشاركو.</p>
+<p class="note">كلشي كيتحفظ تلقائياً في هاد الجهاز، بما فيه المواسم وأهداف الماء. صدر نسخة JSON مرة مرة، وطبع الملخص إلا بغيتي تشاركو.</p>
 <button class="btn alt" id="exportBtn">⬇️ تصدير نسخة JSON</button>
 <button class="btn alt" id="printBtn">🖨️ طباعة الملخص</button>
 <button class="btn danger" id="resetBtn">🗑️ مسح كلشي</button></div>
 </main>
-<footer>حساب الفلاح — نسخة أولى للفلاح المغربي 🇲🇦</footer>
+<footer>حساب الفلاح — النسخة الثانية: مواسم ومصاريف وماء 🇲🇦</footer>
 <script>
 const KEY='hisab-alfalah-v1';
 const presets={
  tomato:{crop:'طماطم',area:1,seed:8000,fert:12000,treat:6000,labor:15000,irr:8000,trans:5000,other:3000,yield:40000,price:3.5,comm:5,loss:10},
  potato:{crop:'بطاطس',area:1,seed:14000,fert:9000,treat:5000,labor:11000,irr:7000,trans:4500,other:2500,yield:30000,price:3,comm:5,loss:8},
  wheat:{crop:'قمح',area:1,seed:1800,fert:2500,treat:700,labor:1500,irr:1200,trans:800,other:600,yield:3500,price:3.2,comm:2,loss:3},
- olive:{crop:'زيتون',area:1,seed:0,fert:3500,treat:1800,labor:6000,irr:4000,trans:1500,other:1200,yield:6000,price:6,comm:3,loss:5}};
+ olive:{crop:'زيتون',area:1,seed:0,fert:3500,treat:1800,labor:6000,irr:4000,trans:1500,other:1200,yield:6000,price:6,comm:3,loss:5},
+ onion:{crop:'بصل',area:1,seed:9000,fert:8000,treat:4000,labor:12000,irr:6000,trans:4000,other:2000,yield:25000,price:4,comm:5,loss:7},
+ carrot:{crop:'جزر',area:1,seed:7000,fert:7000,treat:3500,labor:10000,irr:6500,trans:3800,other:1800,yield:28000,price:3.6,comm:5,loss:6}};
+const CATS={'بذور':['🌱','#2e7d32'],'أسمدة':['🧪','#8bc34a'],'معالجة':['🛡️','#7b1fa2'],'يد عاملة':['👷','#ef6c00'],'ماء وسقي':['💧','#0277bd'],'نقل':['🚚','#5d4037'],'وقود وطاقة':['⛽','#c62828'],'كراء الأرض':['🏞️','#00695c'],'تغليف':['📦','#ad1457'],'إصلاح وصيانة':['🔧','#455a64'],'تسويق':['📣','#f9a825'],'أخرى':['🧾','#9e9e9e']};
+const catMeta=c=>CATS[c]||['🧾','#9e9e9e'];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
-if(!S)S={calc:Object.assign({},presets.tomato),water:[],tasks:[{id:Date.now(),text:'نقارن ثمن البيع مع ثمن التعادل',pri:'عالية',done:false},{id:Date.now()+1,text:'نشوف رطوبة التربة قبل السقي',pri:'متوسطة',done:false}],exp:[],wTarget:''};
+if(!S)S={calc:Object.assign({},presets.tomato),water:[],tasks:[{id:Date.now(),text:'نقارن ثمن البيع مع ثمن التعادل',pri:'عالية',done:false},{id:Date.now()+1,text:'نشوف رطوبة التربة قبل السقي',pri:'متوسطة',done:false}],exp:[],wTarget:'',seasons:[],wGoalWeek:''};
+if(!Array.isArray(S.seasons))S.seasons=[];
+if(S.wGoalWeek===undefined)S.wGoalWeek='';
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
 const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('fr-MA',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
@@ -160,7 +222,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
 const fields=['crop','area','seed','fert','treat','labor','irr','trans','other','yield','price','comm','loss'];
-function loadCalc(){fields.forEach(f=>$(f).value=S.calc[f]??'');$('wTarget').value=S.wTarget||''}
+function loadCalc(){fields.forEach(f=>$(f).value=S.calc[f]??'');$('wTarget').value=S.wTarget||'';$('wGoalWeek').value=S.wGoalWeek||''}
 fields.forEach(f=>$(f).addEventListener('input',()=>{S.calc[f]=f==='crop'?$(f).value:num($(f).value);save();render()}));
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{S.calc=Object.assign({},presets[b.dataset.preset]);save();loadCalc();render()});
 function calc(){const c=S.calc,cost=['seed','fert','treat','labor','irr','trans','other'].reduce((a,f)=>a+num(c[f]),0);
@@ -183,18 +245,77 @@ function render(){const r=calc(),d=decision(r);
  $('rMargin').textContent=isFinite(r.margin)?fmt(r.margin,1)+'٪':'—';$('rHa').textContent=isFinite(r.ha)?mad(r.ha):'—';
  $('scenarios').innerHTML=[-20,-10,0,10,20].map(pc=>{const p=num(S.calc.price)*(1+pc/100),pr=r.sell*p*r.commF-r.cost;
   return '<tr><td>'+fmt(p,2)+' درهم/كيلو ('+(pc>0?'+':'')+pc+'٪)</td><td class="'+(pr<0?'neg':'pos')+'">'+mad(pr)+'</td></tr>'}).join('');
- renderWater();renderTasks();renderExp()}
+ renderSeasons();renderWater();renderTasks();renderExp()}
 const today=()=>new Date().toISOString().slice(0,10);
-$('wDate').value=today();$('eDate').value=today();
+const dayMs=86400000;
+const parseDay=s=>{const t=Date.parse((s||'')+'T00:00:00');return isFinite(t)?t:NaN};
+$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();
+$('seEnd').value=new Date(Date.now()+90*dayMs).toISOString().slice(0,10);
+document.querySelectorAll('[data-season-template]').forEach(b=>b.onclick=()=>{const y=new Date().getFullYear();
+ const t={autumn:['موسم الخريف والشتاء '+y+'-'+(y+1),y+'-10-01',(y+1)+'-05-31'],spring:['موسم الربيع '+(y+1),(y+1)+'-02-01',(y+1)+'-07-31'],summer:['موسم الصيف '+(y+1),(y+1)+'-04-01',(y+1)+'-09-30']}[b.dataset.seasonTemplate];
+ $('seName').value=t[0];$('seStart').value=t[1];$('seEnd').value=t[2];$('seStatus').value='مخطط';if(!$('seCrop').value)$('seCrop').value=S.calc.crop||''});
+$('addSeason').onclick=()=>{const name=$('seName').value.trim()||(($('seCrop').value.trim()||'موسم')+' '+($('seStart').value||today()).slice(0,4));
+ if(!$('seStart').value||!$('seEnd').value){alert('دخل تاريخ البداية وتاريخ الحصاد المتوقع');return}
+ if(parseDay($('seEnd').value)<parseDay($('seStart').value)){alert('تاريخ الحصاد خاصو يكون بعد تاريخ البداية');return}
+ S.seasons.unshift({id:Date.now(),name,crop:$('seCrop').value.trim(),start:$('seStart').value,end:$('seEnd').value,area:num($('seArea').value),expYield:num($('seYield').value),status:$('seStatus').value,note:$('seNote').value.trim()});
+ $('seName').value=$('seNote').value='';save();render()};
+function seasonInfo(se){const a=parseDay(se.start),b=parseDay(se.end),now=parseDay(today());
+ const total=(isFinite(a)&&isFinite(b)&&b>a)?Math.round((b-a)/dayMs):0;
+ const elapsed=total?Math.min(total,Math.max(0,Math.round((now-a)/dayMs))):0;
+ const left=isFinite(b)?Math.round((b-now)/dayMs):NaN;
+ return{total,elapsed,left,pct:total?elapsed/total*100:0}}
+function renderSeasons(){const active=S.seasons.filter(s=>s.status==='جاري');
+ $('seActive').textContent=fmt(active.length);$('seTotal').textContent=fmt(S.seasons.length);
+ $('seAreaSum').textContent=fmt(active.reduce((a,s)=>a+num(s.area),0),2);
+ $('seYieldSum').textContent=fmt(S.seasons.filter(s=>s.status!=='محصود').reduce((a,s)=>a+num(s.expYield),0));
+ const cur=active[0]||S.seasons.find(s=>s.status==='مخطط');
+ $('sSeason').textContent=cur?(cur.name+(cur.crop?' · '+cur.crop:'')):'ما كاين موسم جاري';
+ if(cur){const i=seasonInfo(cur);$('seasonToday').textContent='🌦️ '+cur.name+': داز '+fmt(i.elapsed)+' من '+fmt(i.total)+' يوم ('+fmt(i.pct)+'٪)'+(isFinite(i.left)?(i.left>=0?'، وبقى '+fmt(i.left)+' يوم للحصاد المتوقع.':'، فات تاريخ الحصاد المتوقع بـ'+fmt(-i.left)+' يوم.'):'')}
+ else $('seasonToday').textContent='زيد موسم من تبويب المواسم باش يبان ليك شحال بقى للحصاد هنا.';
+ const keep=$('eSeason').value;
+ $('eSeason').innerHTML='<option value="">بلا موسم</option>'+S.seasons.map(s=>'<option value="'+esc(s.name)+'">'+esc(s.name)+'</option>').join('');
+ $('eSeason').value=[...$('eSeason').options].some(o=>o.value===keep)?keep:'';
+ const colors={'مخطط':'#ef6c00','جاري':'#2e7d32','محصود':'#455a64'};
+ $('seasonList').innerHTML=S.seasons.length?S.seasons.map(se=>{const i=seasonInfo(se);
+  const leftTxt=!isFinite(i.left)?'':(i.left>0?'بقى '+fmt(i.left)+' يوم للحصاد':i.left===0?'الحصاد اليوم':'فات الحصاد بـ'+fmt(-i.left)+' يوم');
+  return '<div class="item" style="display:block"><div class="season-head"><b>'+esc(se.name)+(se.crop?' — '+esc(se.crop):'')+'</b><span class="pill" style="background:'+(colors[se.status]||'#455a64')+'">'+esc(se.status)+'</span></div>'
+  +'<small>'+esc(se.start)+' ← '+esc(se.end)+' · '+fmt(num(se.area),2)+' هكتار · إنتاج متوقع '+fmt(num(se.expYield))+' كيلو'+(se.note?' · '+esc(se.note):'')+'</small>'
+  +'<div class="goal"><div class="goal-head"><span>تقدم الموسم: '+fmt(i.elapsed)+' / '+fmt(i.total)+' يوم</span><span>'+fmt(i.pct)+'٪ · '+leftTxt+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.min(100,i.pct)+'%;background:'+(colors[se.status]||'#2e7d32')+'"></div></div></div>'
+  +'<div class="two"><div><label>بدل الحالة</label><select data-season-status="'+se.id+'">'+['مخطط','جاري','محصود'].map(st=>'<option '+(st===se.status?'selected':'')+'>'+st+'</option>').join('')+'</select></div>'
+  +'<div style="align-self:end"><button class="btn danger small" data-del-season="'+se.id+'">حذف الموسم</button></div></div></div>'}).join('')
+  :'<p class="note">ما كاين حتى موسم بعد. جرب قالب موسم الخريف والشتاء، بدل المحصول والتواريخ، وزيدو.</p>';
+ document.querySelectorAll('[data-del-season]').forEach(b=>b.onclick=()=>{if(confirm('تحذف هاد الموسم؟')){S.seasons=S.seasons.filter(s=>s.id!=b.dataset.delSeason);save();render()}});
+ document.querySelectorAll('[data-season-status]').forEach(sel=>sel.onchange=()=>{const se=S.seasons.find(s=>s.id==sel.dataset.seasonStatus);if(se){se.status=sel.value;save();render()}})}
 $('addWater').onclick=()=>{if(num($('wQty').value)<=0&&num($('wHours').value)<=0){alert('دخل كمية الماء أو مدة السقي');return}
  S.water.unshift({id:Date.now(),date:$('wDate').value||today(),src:$('wSrc').value,hours:num($('wHours').value),qty:num($('wQty').value),cost:num($('wCost').value),note:$('wNote').value});
  $('wHours').value=$('wQty').value=$('wCost').value=$('wNote').value='';save();render()};
 $('wTarget').addEventListener('input',()=>{S.wTarget=num($('wTarget').value)||'';save();renderWater()});
+$('wGoalWeek').addEventListener('input',()=>{S.wGoalWeek=num($('wGoalWeek').value)||'';save();renderWater()});
+function goalBar(barId,textId,used,goal){const bar=$(barId),txt=$(textId);
+ if(!num(goal)){bar.style.width='0%';txt.textContent=fmt(used,1)+' م³ — بلا هدف';return NaN}
+ const pct=used/num(goal)*100;bar.style.width=Math.min(100,pct)+'%';
+ bar.style.background=pct>100?'#b71c1c':pct>80?'#ef6c00':'#0277bd';
+ txt.textContent=fmt(used,1)+' / '+fmt(num(goal))+' م³ ('+fmt(pct)+'٪)'+(pct>100?' — فتي الهدف بـ'+fmt(used-num(goal),1)+' م³':' — بقى '+fmt(num(goal)-used,1)+' م³');
+ return pct}
 function renderWater(){const m=today().slice(0,7),month=S.water.filter(w=>(w.date||'').startsWith(m));
  const mq=month.reduce((a,w)=>a+num(w.qty),0),aq=S.water.reduce((a,w)=>a+num(w.qty),0),mc=S.water.reduce((a,w)=>a+num(w.cost),0);
- $('wMonth').textContent=fmt(mq,1);$('wAll').textContent=fmt(aq,1);$('wMoney').textContent=mad(mc);
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*dayMs).toISOString().slice(0,10);
+  days.push({d,q:S.water.filter(w=>w.date===d).reduce((a,w)=>a+num(w.qty),0)})}
+ const wq=days.reduce((a,x)=>a+x.q,0);
+ $('wMonth').textContent=fmt(mq,1);$('wWeek').textContent=fmt(wq,1);$('wAll').textContent=fmt(aq,1);$('wMoney').textContent=mad(mc);
  $('wHa').textContent=num(S.calc.area)>0?fmt(mq/num(S.calc.area),1):'—';$('sWater').textContent=fmt(mq,1)+' م³';
- $('wWarn').textContent=(S.wTarget&&mq>num(S.wTarget))?'⚠️ فتي الهدف الشهري ديال الماء ('+fmt(num(S.wTarget))+' م³). راجع السقي والتسربات.':'';
+ const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ $('wForecast').textContent=mq>0?fmt(mq/now.getDate()*dim,1):'—';
+ const pctM=goalBar('wGoalMonthBar','wGoalMonthText',mq,S.wTarget);
+ const pctW=goalBar('wGoalWeekBar','wGoalWeekText',wq,S.wGoalWeek);
+ $('sWaterGoal').textContent=isFinite(pctM)?fmt(pctM)+'٪':'بلا هدف';
+ const warns=[];
+ if(isFinite(pctM)&&pctM>100)warns.push('⚠️ فتي هدف الماء الشهري. راجع السقي والتسربات.');
+ else if(isFinite(pctM)&&pctM>80)warns.push('🟠 قربتي من هدف الماء الشهري — نقص السقي إلا التربة مازال رطبة.');
+ if(isFinite(pctW)&&pctW>100)warns.push('⚠️ فتي هدف الماء ديال آخر 7 أيام.');
+ $('wWarn').textContent=warns.join(' ');
+ const maxD=Math.max(...days.map(x=>x.q),0);
+ $('wWeekChart').innerHTML=days.map(x=>'<div class="col blue"><b>'+fmt(x.q,1)+'</b><i style="height:'+(maxD?Math.max(3,x.q/maxD*82):3)+'px"></i>'+esc(x.d.slice(5))+'</div>').join('');
  $('waterList').innerHTML=S.water.length?S.water.map(w=>'<div class="item"><div><b>'+esc(w.src)+' — '+fmt(num(w.qty),1)+' م³</b><small>'+esc(w.date)+' · '+fmt(num(w.hours),1)+' ساعة · '+mad(num(w.cost))+(w.note?' · '+esc(w.note):'')+'</small></div><button class="btn danger small" data-del-water="'+w.id+'">حذف</button></div>').join(''):'<p class="note">ما كاين حتى تسجيل ماء بعد.</p>';
  document.querySelectorAll('[data-del-water]').forEach(b=>b.onclick=()=>{S.water=S.water.filter(w=>w.id!=b.dataset.delWater);save();render()})}
 $('addTask').onclick=()=>{const t=$('tText').value.trim();if(!t){alert('كتب المهمة أولاً');return}
@@ -206,12 +327,30 @@ function renderTasks(){const done=S.tasks.filter(t=>t.done).length,total=S.tasks
  document.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{const t=S.tasks.find(x=>x.id==c.dataset.task);if(t)t.done=c.checked;save();render()});
  document.querySelectorAll('[data-del-task]').forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>t.id!=b.dataset.delTask);save();render()})}
 $('addExp').onclick=()=>{if(num($('eAmt').value)<=0){alert('دخل مبلغ المصروف');return}
- S.exp.unshift({id:Date.now(),date:$('eDate').value||today(),cat:$('eCat').value,amt:num($('eAmt').value),note:$('eNote').value});
+ S.exp.unshift({id:Date.now(),date:$('eDate').value||today(),cat:$('eCat').value,amt:num($('eAmt').value),season:$('eSeason').value,note:$('eNote').value});
  $('eAmt').value=$('eNote').value='';save();render()};
 function renderExp(){const by={};S.exp.forEach(e=>by[e.cat]=(by[e.cat]||0)+num(e.amt));
  const total=S.exp.reduce((a,e)=>a+num(e.amt),0);
- $('expTotals').innerHTML='<div class="stat"><span>المجموع الكلي</span><b>'+mad(total)+'</b></div>'+Object.keys(by).map(k=>'<div class="stat"><span>'+esc(k)+'</span><b>'+mad(by[k])+'</b></div>').join('');
- $('expList').innerHTML=S.exp.length?S.exp.map(e=>'<div class="item"><div><b>'+esc(e.cat)+' — '+mad(num(e.amt))+'</b><small>'+esc(e.date)+(e.note?' · '+esc(e.note):'')+'</small></div><button class="btn danger small" data-del-exp="'+e.id+'">حذف</button></div>').join(''):'<p class="note">ما كاين حتى مصروف مسجل بعد.</p>';
+ const m=today().slice(0,7),monthTotal=S.exp.filter(e=>(e.date||'').startsWith(m)).reduce((a,e)=>a+num(e.amt),0);
+ const rows=Object.keys(by).map(k=>({cat:k,amt:by[k]})).sort((a,b)=>b.amt-a.amt);
+ $('expTotal').textContent=mad(total);$('expMonth').textContent=mad(monthTotal);$('sExpMonth').textContent=mad(monthTotal);
+ $('expTop').textContent=rows.length?(catMeta(rows[0].cat)[0]+' '+rows[0].cat+' · '+fmt(rows[0].amt/total*100)+'٪'):'—';
+ $('expAvg').textContent=S.exp.length?mad(total/S.exp.length):'—';
+ $('expDonutIn').textContent=total?mad(total):'لا مصاريف';
+ if(total>0){let acc=0;const seg=rows.map(r=>{const a=acc/total*360;acc+=r.amt;return catMeta(r.cat)[1]+' '+a+'deg '+(acc/total*360)+'deg'});
+  $('expDonut').style.background='conic-gradient('+seg.join(',')+')'}
+ else $('expDonut').style.background='#e0e0e0';
+ $('expLegend').innerHTML=rows.length?rows.map(r=>'<div><span><span class="dot" style="background:'+catMeta(r.cat)[1]+'"></span>'+catMeta(r.cat)[0]+' '+esc(r.cat)+'</span><b>'+mad(r.amt)+' · '+fmt(r.amt/total*100)+'٪</b></div>').join(''):'<p class="note">زيد أول مصروف وغادي يبان التوزيع هنا.</p>';
+ const maxCat=rows.length?rows[0].amt:0;
+ $('expBars').innerHTML=rows.map(r=>'<div class="bar-row"><span>'+catMeta(r.cat)[0]+' '+esc(r.cat)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(maxCat?r.amt/maxCat*100:0)+'%;background:'+catMeta(r.cat)[1]+'"></div></div><b>'+fmt(r.amt/total*100)+'٪</b></div>').join('');
+ const months=[];const base=new Date();base.setDate(1);
+ for(let i=5;i>=0;i--){const d=new Date(base.getFullYear(),base.getMonth()-i,1);
+  const key=d.toISOString().slice(0,7);
+  months.push({key,label:d.toLocaleDateString('ar-MA',{month:'short'}),amt:S.exp.filter(e=>(e.date||'').startsWith(key)).reduce((a,e)=>a+num(e.amt),0)})}
+ const maxM=Math.max(...months.map(x=>x.amt),0);
+ $('expMonths').innerHTML=months.map(x=>'<div class="col"><b>'+fmt(x.amt)+'</b><i style="height:'+(maxM?Math.max(3,x.amt/maxM*82):3)+'px"></i>'+esc(x.label)+'</div>').join('');
+ $('expTotals').innerHTML='<div class="stat"><span>المجموع الكلي</span><b>'+mad(total)+'</b></div>'+rows.map(r=>'<div class="stat"><span>'+catMeta(r.cat)[0]+' '+esc(r.cat)+'</span><b>'+mad(r.amt)+'</b></div>').join('');
+ $('expList').innerHTML=S.exp.length?S.exp.map(e=>'<div class="item"><div><b>'+catMeta(e.cat)[0]+' '+esc(e.cat)+' — '+mad(num(e.amt))+'</b><small>'+esc(e.date)+(e.season?' · 🌦️ '+esc(e.season):'')+(e.note?' · '+esc(e.note):'')+'</small></div><button class="btn danger small" data-del-exp="'+e.id+'">حذف</button></div>').join(''):'<p class="note">ما كاين حتى مصروف مسجل بعد.</p>';
  document.querySelectorAll('[data-del-exp]').forEach(b=>b.onclick=()=>{S.exp=S.exp.filter(e=>e.id!=b.dataset.delExp);save();render()})}
 $('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='hisab-alfalah-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('printBtn').onclick=()=>window.print();
