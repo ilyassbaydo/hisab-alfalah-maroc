@@ -1,0 +1,14 @@
+{
+  "name": "hisab-alfalah-maroc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Moroccan farm app: costs, break-even, net profit, water tracking and daily decisions (Arabic/Darija, offline localStorage)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5173"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
