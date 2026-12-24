@@ -32,7 +32,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <header>
 <h1>🌱 حساب الفلاح</h1>
 <p class="sub">اعرف التكاليف والربح قبل ما تبيع — بالدارجة، وبدرهم مغربي</p>
-<span class="badge">مواسم · مصاريف بالرسوم · أهداف الماء · كيحفظ في الهاتف</span>
+<span class="badge">مواسم · مصاريف · أهداف الماء · بيع فعلي · سقي بالتنقيط</span>
 </header>
 <nav class="no-print">
 <button data-tab="today" class="on">☀️ اليوم</button>
@@ -40,6 +40,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button data-tab="seasons">🌦️ المواسم</button>
 <button data-tab="exp">🧾 المصاريف</button>
 <button data-tab="water">💧 الماء</button>
+<button data-tab="sales">🤝 البيع الفعلي</button>
 <button data-tab="tasks">✅ مهام اليوم</button>
 </nav>
 <main>
@@ -55,6 +56,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div class="stat"><span>الماء هاد الشهر</span><b id="sWater">—</b></div>
 <div class="stat"><span>من هدف الماء الشهري</span><b id="sWaterGoal">—</b></div>
 <div class="stat"><span>مهام اليوم</span><b id="sTasks">—</b></div>
+<div class="stat"><span>صافي البيع الفعلي (المجموع)</span><b id="sSalesNet">—</b></div>
 </div><p id="seasonToday" class="note"></p></div>
 <div class="card"><h2>قبل ما تقرر اليوم</h2><ul class="tips">
 <li>قارن الثمن مع ثمن التعادل، ماشي غير مع ثمن السوق.</li>
@@ -176,6 +178,47 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <p id="wWarn" class="note"></p>
 <h3>الماء في آخر 7 أيام (م³)</h3><div class="cols" id="wWeekChart"></div>
 <div id="waterList" style="margin-top:12px"></div></div>
+<div class="card"><h3>💦 حاسبة السقي بالتنقيط</h3>
+<p class="note">حساب دقيق بلا تخمين: عدد القطارات × الصبيب × الساعات. الصبيب كيكون مكتوب على القطارة أو الأنبوب (غالباً 2 أو 4 أو 8 لتر/ساعة) — دخل الرقم ديال تجهيزك نتا.</p>
+<div class="two">
+<div><label>عدد القطارات</label><input id="dEmitters" type="number" min="0" inputmode="numeric" placeholder="مثال: 5000"></div>
+<div><label>صبيب القطارة (لتر/ساعة)</label><input id="dFlow" type="number" min="0" step="0.1" inputmode="decimal" placeholder="مثال: 4"></div>
+<div><label>ساعات السقي</label><input id="dHours" type="number" min="0" step="0.1" inputmode="decimal" placeholder="مثال: 3"></div>
+<div><label>المساحة المسقية (هكتار)</label><input id="dArea" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 1"></div>
+<div><label>عدد النباتات (اختياري)</label><input id="dPlants" type="number" min="0" inputmode="numeric" placeholder="مثال: 2500"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span>الماء المستعمل</span><b id="dM3">—</b></div>
+<div class="stat"><span>عمق الماء (مم)</span><b id="dMm">—</b></div>
+<div class="stat"><span>لتر لكل نبتة</span><b id="dPerPlant">—</b></div>
+<div class="stat"><span>الصبيب الكلي (م³/ساعة)</span><b id="dRate">—</b></div>
+</div>
+<p class="note">1 مم فوق هكتار واحد = 10 م³. قارن العمق مع حاجة المحصول ومرحلة النمو، وشوف رطوبة التربة قبل ما تزيد السقي — الحساب ما كيعوضش المعاينة.</p>
+<button class="btn alt no-print" id="dFill">⬆️ عمر تسجيل الماء بهاد الكمية والمدة</button></div>
+</section>
+
+<section id="sales">
+<div class="card"><h2>🤝 سجل البيع الفعلي</h2>
+<p class="note">قبل البيع كتحسب التعادل، وبعد البيع كتسجل هنا شنو دخل بالصح: الثمن، العمولة، النقل. الصافي للكيلو كيتقارن مباشرة مع ثمن التعادل ديال الحاسبة.</p>
+<div class="two">
+<div><label>التاريخ</label><input id="saDate" type="date"></div>
+<div><label>المشتري / السوق</label><input id="saBuyer" type="text" placeholder="مثال: سوق الجملة أكادير"></div>
+<div><label>الكمية المباعة (كيلو)</label><input id="saKg" type="number" min="0" inputmode="decimal"></div>
+<div><label>ثمن البيع (درهم/كيلو)</label><input id="saPrice" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label>عمولة السوق (%)</label><input id="saComm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="مثال: 5"></div>
+<div><label>النقل (درهم)</label><input id="saTrans" type="number" min="0" inputmode="decimal"></div>
+<div><label>مصاريف أخرى (درهم)</label><input id="saOther" type="number" min="0" inputmode="decimal" placeholder="تغليف، يد عاملة للتحميل…"></div>
+<div><label>ملاحظة</label><input id="saNote" type="text" placeholder="مثال: دفعة أولى، الباقي في المخزن"></div>
+</div><button class="btn no-print" id="addSale">➕ زيد بيعة</button></div>
+<div class="card"><h3>ملخص البيع الفعلي</h3><div class="grid">
+<div class="stat"><span>مجموع الكيلوات المباعة</span><b id="saTotKg">—</b></div>
+<div class="stat"><span>الدخل الخام</span><b id="saTotGross">—</b></div>
+<div class="stat"><span>الصافي بعد العمولة والنقل</span><b id="saTotNet">—</b></div>
+<div class="stat"><span>متوسط الصافي للكيلو</span><b id="saAvgKg">—</b></div>
+<div class="stat"><span>صافي هاد الشهر</span><b id="saMonthNet">—</b></div>
+<div class="stat"><span>ثمن التعادل (من الحاسبة)</span><b id="saBreak">—</b></div>
+</div><p id="saVerdict" class="note"></p>
+<div id="salesList" style="margin-top:12px"></div></div>
 </section>
 
 <section id="tasks">
@@ -198,7 +241,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button class="btn alt" id="printBtn">🖨️ طباعة الملخص</button>
 <button class="btn danger" id="resetBtn">🗑️ مسح كلشي</button></div>
 </main>
-<footer>حساب الفلاح — النسخة الثانية: مواسم ومصاريف وماء 🇲🇦</footer>
+<footer>حساب الفلاح — النسخة الثالثة: بيع فعلي وسقي بالتنقيط 🇲🇦</footer>
 <script>
 const KEY='hisab-alfalah-v1';
 const presets={
@@ -213,6 +256,7 @@ const catMeta=c=>CATS[c]||['🧾','#9e9e9e'];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
 if(!S)S={calc:Object.assign({},presets.tomato),water:[],tasks:[{id:Date.now(),text:'نقارن ثمن البيع مع ثمن التعادل',pri:'عالية',done:false},{id:Date.now()+1,text:'نشوف رطوبة التربة قبل السقي',pri:'متوسطة',done:false}],exp:[],wTarget:'',seasons:[],wGoalWeek:''};
 if(!Array.isArray(S.seasons))S.seasons=[];
+if(!Array.isArray(S.sales))S.sales=[];
 if(S.wGoalWeek===undefined)S.wGoalWeek='';
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
@@ -245,11 +289,11 @@ function render(){const r=calc(),d=decision(r);
  $('rMargin').textContent=isFinite(r.margin)?fmt(r.margin,1)+'٪':'—';$('rHa').textContent=isFinite(r.ha)?mad(r.ha):'—';
  $('scenarios').innerHTML=[-20,-10,0,10,20].map(pc=>{const p=num(S.calc.price)*(1+pc/100),pr=r.sell*p*r.commF-r.cost;
   return '<tr><td>'+fmt(p,2)+' درهم/كيلو ('+(pc>0?'+':'')+pc+'٪)</td><td class="'+(pr<0?'neg':'pos')+'">'+mad(pr)+'</td></tr>'}).join('');
- renderSeasons();renderWater();renderTasks();renderExp()}
+ renderSeasons();renderWater();renderTasks();renderExp();renderSales(r)}
 const today=()=>new Date().toISOString().slice(0,10);
 const dayMs=86400000;
 const parseDay=s=>{const t=Date.parse((s||'')+'T00:00:00');return isFinite(t)?t:NaN};
-$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();
+$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();$('saDate').value=today();
 $('seEnd').value=new Date(Date.now()+90*dayMs).toISOString().slice(0,10);
 document.querySelectorAll('[data-season-template]').forEach(b=>b.onclick=()=>{const y=new Date().getFullYear();
  const t={autumn:['موسم الخريف والشتاء '+y+'-'+(y+1),y+'-10-01',(y+1)+'-05-31'],spring:['موسم الربيع '+(y+1),(y+1)+'-02-01',(y+1)+'-07-31'],summer:['موسم الصيف '+(y+1),(y+1)+'-04-01',(y+1)+'-09-30']}[b.dataset.seasonTemplate];
@@ -352,6 +396,48 @@ function renderExp(){const by={};S.exp.forEach(e=>by[e.cat]=(by[e.cat]||0)+num(e
  $('expTotals').innerHTML='<div class="stat"><span>المجموع الكلي</span><b>'+mad(total)+'</b></div>'+rows.map(r=>'<div class="stat"><span>'+catMeta(r.cat)[0]+' '+esc(r.cat)+'</span><b>'+mad(r.amt)+'</b></div>').join('');
  $('expList').innerHTML=S.exp.length?S.exp.map(e=>'<div class="item"><div><b>'+catMeta(e.cat)[0]+' '+esc(e.cat)+' — '+mad(num(e.amt))+'</b><small>'+esc(e.date)+(e.season?' · 🌦️ '+esc(e.season):'')+(e.note?' · '+esc(e.note):'')+'</small></div><button class="btn danger small" data-del-exp="'+e.id+'">حذف</button></div>').join(''):'<p class="note">ما كاين حتى مصروف مسجل بعد.</p>';
  document.querySelectorAll('[data-del-exp]').forEach(b=>b.onclick=()=>{S.exp=S.exp.filter(e=>e.id!=b.dataset.delExp);save();render()})}
+
+function saleNet(s){const gross=num(s.kg)*num(s.price);const commAmt=gross*Math.min(num(s.comm),100)/100;
+ return{gross,commAmt,net:gross-commAmt-num(s.trans)-num(s.other)}}
+$('addSale').onclick=()=>{if(num($('saKg').value)<=0||num($('saPrice').value)<=0){alert('دخل الكمية وثمن البيع');return}
+ S.sales.unshift({id:Date.now(),date:$('saDate').value||today(),buyer:$('saBuyer').value.trim(),kg:num($('saKg').value),price:num($('saPrice').value),comm:num($('saComm').value),trans:num($('saTrans').value),other:num($('saOther').value),note:$('saNote').value.trim()});
+ $('saKg').value=$('saPrice').value=$('saTrans').value=$('saOther').value=$('saNote').value='';save();render()};
+function renderSales(r){const totKg=S.sales.reduce((a,s)=>a+num(s.kg),0);
+ const totGross=S.sales.reduce((a,s)=>a+saleNet(s).gross,0);
+ const totNet=S.sales.reduce((a,s)=>a+saleNet(s).net,0);
+ const m=today().slice(0,7);
+ const monthNet=S.sales.filter(s=>(s.date||'').startsWith(m)).reduce((a,s)=>a+saleNet(s).net,0);
+ $('saTotKg').textContent=fmt(totKg)+' كيلو';$('saTotGross').textContent=mad(totGross);
+ $('saTotNet').textContent=mad(totNet);$('saTotNet').className=totNet<0?'neg':'pos';
+ $('saAvgKg').textContent=totKg>0?fmt(totNet/totKg,2)+' درهم':'—';
+ $('saMonthNet').textContent=mad(monthNet);
+ $('saBreak').textContent=isFinite(r.br)?fmt(r.br,2)+' درهم/كيلو':'—';
+ $('sSalesNet').textContent=S.sales.length?mad(totNet):'ما كاين بيع بعد';
+ if(S.sales.length&&totKg>0&&isFinite(r.br)){const avg=totNet/totKg;
+  $('saVerdict').textContent=avg>=r.br
+   ?'🟢 متوسط الصافي للكيلو ('+fmt(avg,2)+' درهم) فوق ثمن التعادل ('+fmt(r.br,2)+') — البيع حتى دابا مغطي التكاليف المحسوبة.'
+   :'🔴 متوسط الصافي للكيلو ('+fmt(avg,2)+' درهم) تحت ثمن التعادل ('+fmt(r.br,2)+') — راجع العمولة والنقل وتفاوض قبل البيعة الجاية.'}
+ else $('saVerdict').textContent=S.sales.length?'':'سجل أول بيعة وغادي يبان هنا واش الصافي فوق التعادل ولا تحتو.';
+ $('salesList').innerHTML=S.sales.length?S.sales.map(s=>{const n=saleNet(s);const perKg=num(s.kg)>0?n.net/num(s.kg):NaN;
+  const tag=isFinite(r.br)&&isFinite(perKg)?(perKg>=r.br?' · 🟢 فوق التعادل':' · 🔴 تحت التعادل'):'';
+  return '<div class="item"><div><b>'+esc(s.buyer||'بيع')+' — '+fmt(num(s.kg))+' كيلو × '+fmt(num(s.price),2)+' درهم</b>'
+  +'<small>'+esc(s.date)+' · خام '+mad(n.gross)+' · عمولة −'+mad(n.commAmt)+' · نقل ومصاريف −'+mad(num(s.trans)+num(s.other))
+  +' · <b>الصافي '+mad(n.net)+'</b> ('+fmt(perKg,2)+' درهم/كيلو)'+tag+(s.note?' · '+esc(s.note):'')+'</small></div>'
+  +'<button class="btn danger small" data-del-sale="'+s.id+'">حذف</button></div>'}).join('')
+  :'<p class="note">ما كاينة حتى بيعة مسجلة بعد.</p>';
+ document.querySelectorAll('[data-del-sale]').forEach(b=>b.onclick=()=>{S.sales=S.sales.filter(s=>s.id!=b.dataset.delSale);save();render()})}
+function dripCalc(){const n=num($('dEmitters').value),f=num($('dFlow').value),hrs=num($('dHours').value),ha=num($('dArea').value),pl=num($('dPlants').value);
+ const rate=n*f/1000,m3=rate*hrs;
+ $('dM3').textContent=m3>0?fmt(m3,1)+' م³':'—';
+ $('dRate').textContent=rate>0?fmt(rate,2)+' م³/ساعة':'—';
+ $('dMm').textContent=(m3>0&&ha>0)?fmt(m3/(ha*10),1)+' مم':'—';
+ $('dPerPlant').textContent=(m3>0&&pl>0)?fmt(m3*1000/pl,1)+' لتر':'—';
+ return{m3,hrs}}
+['dEmitters','dFlow','dHours','dArea','dPlants'].forEach(id=>$(id).addEventListener('input',dripCalc));
+$('dFill').onclick=()=>{const d=dripCalc();if(d.m3<=0){alert('دخل عدد القطارات والصبيب والساعات أولاً');return}
+ $('wQty').value=Math.round(d.m3*10)/10;$('wHours').value=d.hrs;$('wDate').value=today();
+ if(!$('wNote').value)$('wNote').value='سقي بالتنقيط (من الحاسبة)';
+ window.scrollTo({top:0,behavior:'smooth'});alert('تعمرات الكمية والمدة في تسجيل الماء الفوق — زيد المصدر والتكلفة وضغط «زيد تسجيل الماء».')};
 $('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='hisab-alfalah-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('printBtn').onclick=()=>window.print();
 $('resetBtn').onclick=()=>{if(confirm('متأكد بغيتي تمسح كلشي؟')){localStorage.removeItem(KEY);location.reload()}};
