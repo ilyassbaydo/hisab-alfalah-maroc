@@ -41,6 +41,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button data-tab="exp">🧾 المصاريف</button>
 <button data-tab="water">💧 الماء</button>
 <button data-tab="sales">🤝 البيع الفعلي</button>
+<button data-tab="debts">دفتر الكريدي</button>
 <button data-tab="tasks">✅ مهام اليوم</button>
 </nav>
 <main>
@@ -57,7 +58,9 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div class="stat"><span>من هدف الماء الشهري</span><b id="sWaterGoal">—</b></div>
 <div class="stat"><span>مهام اليوم</span><b id="sTasks">—</b></div>
 <div class="stat"><span>صافي البيع الفعلي (المجموع)</span><b id="sSalesNet">—</b></div>
-</div><p id="seasonToday" class="note"></p></div>
+<div class="stat"><span>ليا عند الناس (كريدي)</span><b id="sOwedToMe">—</b></div>
+<div class="stat"><span>عليا للناس (ديون)</span><b id="sIOwe">—</b></div>
+</div><p id="seasonToday" class="note"></p><p id="debtAlertToday" class="note"></p></div>
 <div class="card"><h2>قبل ما تقرر اليوم</h2><ul class="tips">
 <li>قارن الثمن مع ثمن التعادل، ماشي غير مع ثمن السوق.</li>
 <li>سول على الأقل جوج مشترين قبل ما تبيع.</li>
@@ -221,6 +224,29 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div id="salesList" style="margin-top:12px"></div></div>
 </section>
 
+
+<section id="debts">
+<div class="card"><h2>دفتر الكريدي والديون</h2>
+<p class="note">الكريدي اللي ما مكتوبش كيتنسى وكيضيع. سجل هنا شكون خاصو يخلصك (مشتري، وسيط، جار) وشكون خاصك تخلصو (مول الأسمدة، البذور، النقل)، مع تاريخ الاستحقاق. التطبيق كيحسب الباقي وينبهك قبل ما يفوت الوقت.</p>
+<div class="two">
+<div><label>النوع</label><select id="dbKind"><option value="in">ليا عندو — خاصو يخلصني</option><option value="out">عليا ليه — خاصني نخلصو</option></select></div>
+<div><label>الاسم</label><input id="dbName" type="text" placeholder="مثال: مول الأسمدة / المشتري فلان"></div>
+<div><label>المبلغ الكلي (درهم)</label><input id="dbAmt" type="number" min="0" inputmode="decimal"></div>
+<div><label>تخلص منو حتى دابا (درهم)</label><input id="dbPaid" type="number" min="0" inputmode="decimal" placeholder="0"></div>
+<div><label>تاريخ البداية</label><input id="dbDate" type="date"></div>
+<div><label>تاريخ الاستحقاق</label><input id="dbDue" type="date"></div>
+<div><label>السبب</label><input id="dbNote" type="text" placeholder="مثال: أسمدة الموسم / باقي ثمن البيعة"></div>
+</div><button class="btn no-print" id="addDebt">زيد في الدفتر</button></div>
+<div class="card"><h3>ملخص الدفتر</h3><div class="grid">
+<div class="stat"><span>مجموع اللي ليا عند الناس</span><b id="dbIn">—</b></div>
+<div class="stat"><span>مجموع اللي عليا للناس</span><b id="dbOut">—</b></div>
+<div class="stat"><span>الصافي (ليا − عليا)</span><b id="dbNet">—</b></div>
+<div class="stat"><span>فات وقتها وما تخلصاتش</span><b id="dbOverdue">—</b></div>
+<div class="stat"><span>قرب وقتها (7 أيام)</span><b id="dbSoon">—</b></div>
+</div><p id="dbVerdict" class="note"></p>
+<div id="debtList" style="margin-top:12px"></div></div>
+</section>
+
 <section id="tasks">
 <div class="card"><h2>✅ قرارات ومهام اليوم</h2>
 <div class="two"><div><label>المهمة</label><input id="tText" type="text" placeholder="مثال: نعيط لجوج مشترين ونقارن الثمن"></div>
@@ -241,7 +267,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button class="btn alt" id="printBtn">🖨️ طباعة الملخص</button>
 <button class="btn danger" id="resetBtn">🗑️ مسح كلشي</button></div>
 </main>
-<footer>حساب الفلاح — النسخة الثالثة: بيع فعلي وسقي بالتنقيط 🇲🇦</footer>
+<footer>حساب الفلاح — النسخة الرابعة: دفتر الكريدي والديون 🇲🇦</footer>
 <script>
 const KEY='hisab-alfalah-v1';
 const presets={
@@ -257,6 +283,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
 if(!S)S={calc:Object.assign({},presets.tomato),water:[],tasks:[{id:Date.now(),text:'نقارن ثمن البيع مع ثمن التعادل',pri:'عالية',done:false},{id:Date.now()+1,text:'نشوف رطوبة التربة قبل السقي',pri:'متوسطة',done:false}],exp:[],wTarget:'',seasons:[],wGoalWeek:''};
 if(!Array.isArray(S.seasons))S.seasons=[];
 if(!Array.isArray(S.sales))S.sales=[];
+if(!Array.isArray(S.debts))S.debts=[];
 if(S.wGoalWeek===undefined)S.wGoalWeek='';
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
@@ -289,11 +316,11 @@ function render(){const r=calc(),d=decision(r);
  $('rMargin').textContent=isFinite(r.margin)?fmt(r.margin,1)+'٪':'—';$('rHa').textContent=isFinite(r.ha)?mad(r.ha):'—';
  $('scenarios').innerHTML=[-20,-10,0,10,20].map(pc=>{const p=num(S.calc.price)*(1+pc/100),pr=r.sell*p*r.commF-r.cost;
   return '<tr><td>'+fmt(p,2)+' درهم/كيلو ('+(pc>0?'+':'')+pc+'٪)</td><td class="'+(pr<0?'neg':'pos')+'">'+mad(pr)+'</td></tr>'}).join('');
- renderSeasons();renderWater();renderTasks();renderExp();renderSales(r)}
+ renderSeasons();renderWater();renderTasks();renderExp();renderSales(r);renderDebts()}
 const today=()=>new Date().toISOString().slice(0,10);
 const dayMs=86400000;
 const parseDay=s=>{const t=Date.parse((s||'')+'T00:00:00');return isFinite(t)?t:NaN};
-$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();$('saDate').value=today();
+$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();$('saDate').value=today();$('dbDate').value=today();
 $('seEnd').value=new Date(Date.now()+90*dayMs).toISOString().slice(0,10);
 document.querySelectorAll('[data-season-template]').forEach(b=>b.onclick=()=>{const y=new Date().getFullYear();
  const t={autumn:['موسم الخريف والشتاء '+y+'-'+(y+1),y+'-10-01',(y+1)+'-05-31'],spring:['موسم الربيع '+(y+1),(y+1)+'-02-01',(y+1)+'-07-31'],summer:['موسم الصيف '+(y+1),(y+1)+'-04-01',(y+1)+'-09-30']}[b.dataset.seasonTemplate];
@@ -438,6 +465,57 @@ $('dFill').onclick=()=>{const d=dripCalc();if(d.m3<=0){alert('دخل عدد ال
  $('wQty').value=Math.round(d.m3*10)/10;$('wHours').value=d.hrs;$('wDate').value=today();
  if(!$('wNote').value)$('wNote').value='سقي بالتنقيط (من الحاسبة)';
  window.scrollTo({top:0,behavior:'smooth'});alert('تعمرات الكمية والمدة في تسجيل الماء الفوق — زيد المصدر والتكلفة وضغط «زيد تسجيل الماء».')};
+
+// DEBT-LOGIC-START
+function debtLeft(d){return Math.max(0,num(d.amt)-num(d.paid))}
+function debtState(d,nowStr){const left=debtLeft(d);if(left<=0)return'done';
+ const due=parseDay(d.due),now=parseDay(nowStr||today());
+ if(!isFinite(due)||!isFinite(now))return'open';
+ const days=Math.round((due-now)/dayMs);
+ return days<0?'overdue':days<=7?'soon':'open'}
+function debtDays(d,nowStr){const due=parseDay(d.due),now=parseDay(nowStr||today());
+ return(isFinite(due)&&isFinite(now))?Math.round((due-now)/dayMs):NaN}
+// DEBT-LOGIC-END
+$('addDebt').onclick=()=>{if(!$('dbName').value.trim()){alert('كتب الاسم أولاً');return}
+ if(num($('dbAmt').value)<=0){alert('دخل المبلغ الكلي');return}
+ if(num($('dbPaid').value)>num($('dbAmt').value)){alert('اللي تخلص ما يمكنش يفوت المبلغ الكلي');return}
+ S.debts.unshift({id:Date.now(),kind:$('dbKind').value,name:$('dbName').value.trim(),amt:num($('dbAmt').value),paid:num($('dbPaid').value),date:$('dbDate').value||today(),due:$('dbDue').value,note:$('dbNote').value.trim()});
+ $('dbName').value=$('dbAmt').value=$('dbPaid').value=$('dbNote').value=$('dbDue').value='';save();render()};
+function renderDebts(){const open=S.debts.filter(d=>debtLeft(d)>0);
+ const sumIn=open.filter(d=>d.kind==='in').reduce((a,d)=>a+debtLeft(d),0);
+ const sumOut=open.filter(d=>d.kind==='out').reduce((a,d)=>a+debtLeft(d),0);
+ const overdue=open.filter(d=>debtState(d)==='overdue');
+ const soon=open.filter(d=>debtState(d)==='soon');
+ $('dbIn').textContent=mad(sumIn);$('dbOut').textContent=mad(sumOut);
+ $('dbNet').textContent=mad(sumIn-sumOut);$('dbNet').className=(sumIn-sumOut)<0?'neg':'pos';
+ $('dbOverdue').textContent=fmt(overdue.length)+' · '+mad(overdue.reduce((a,d)=>a+debtLeft(d),0));
+ $('dbSoon').textContent=fmt(soon.length)+' · '+mad(soon.reduce((a,d)=>a+debtLeft(d),0));
+ $('sOwedToMe').textContent=S.debts.length?mad(sumIn):'ما كاين كريدي بعد';
+ $('sIOwe').textContent=S.debts.length?mad(sumOut):'ما كاين دين بعد';
+ const alerts=[];
+ overdue.forEach(d=>alerts.push((d.kind==='in'?'خاصك تطالب ':'خاصك تخلص ')+d.name+' — بقى '+mad(debtLeft(d))+'، فات الاستحقاق بـ'+fmt(-debtDays(d))+' يوم.'));
+ soon.forEach(d=>alerts.push((d.kind==='in'?'قرب يخلصك ':'قرب تخلص ')+d.name+' — بقى '+mad(debtLeft(d))+'، الاستحقاق بعد '+fmt(debtDays(d))+' يوم.'));
+ $('dbVerdict').textContent=alerts.length?alerts.join(' '):(S.debts.length?'ما كاين حتى استحقاق قريب ولا فايت. الدفتر منظم.':'سجل أول كريدي أو دين وغادي يبان التنبيه هنا وفي ملخص اليوم.');
+ $('debtAlertToday').textContent=alerts.length?('تنبيه الكريدي: '+alerts[0]+(alerts.length>1?' (+'+fmt(alerts.length-1)+' أخرى في دفتر الكريدي)':'')):'';
+ const order={overdue:0,soon:1,open:2,done:3};
+ const sorted=[...S.debts].sort((a,b)=>order[debtState(a)]-order[debtState(b)]);
+ $('debtList').innerHTML=sorted.length?sorted.map(d=>{const left=debtLeft(d),st=debtState(d),days=debtDays(d);
+  const pct=num(d.amt)>0?Math.min(100,num(d.paid)/num(d.amt)*100):0;
+  const tag=st==='done'?'تسالات':st==='overdue'?'فات وقتها بـ'+fmt(-days)+' يوم':st==='soon'?'بقى '+fmt(days)+' يوم للاستحقاق':(isFinite(days)?'الاستحقاق بعد '+fmt(days)+' يوم':'بلا تاريخ استحقاق');
+  const col=st==='done'?'#455a64':st==='overdue'?'#b71c1c':st==='soon'?'#ef6c00':'#2e7d32';
+  return '<div class="item" style="display:block"><div class="season-head"><b>'+(d.kind==='in'?'ليا عند ':'عليا لـ')+esc(d.name)+' — بقى '+mad(left)+'</b><span class="pill" style="background:'+col+'">'+tag+'</span></div>'
+  +'<small>المجموع '+mad(num(d.amt))+' · تخلص '+mad(num(d.paid))+' · من '+esc(d.date)+(d.due?' · الاستحقاق '+esc(d.due):'')+(d.note?' · '+esc(d.note):'')+'</small>'
+  +'<div class="goal"><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+col+'"></div></div></div>'
+  +(left>0?'<div class="two"><button class="btn small" data-pay-debt="'+d.id+'">تسجيل دفعة</button><button class="btn alt small" data-settle-debt="'+d.id+'">تخلصات كاملة</button></div>':'')
+  +'<button class="btn danger small" data-del-debt="'+d.id+'" style="margin-top:8px">حذف</button></div>'}).join('')
+  :'<p class="note">الدفتر خاوي بعد.</p>';
+ document.querySelectorAll('[data-pay-debt]').forEach(b=>b.onclick=()=>{const d=S.debts.find(x=>x.id==b.dataset.payDebt);if(!d)return;
+  const v=prompt('شحال تخلص دابا؟ الباقي: '+mad(debtLeft(d)));const amt=num(v);
+  if(amt<=0)return;if(amt>debtLeft(d)){alert('الدفعة أكبر من الباقي');return}
+  d.paid=num(d.paid)+amt;save();render()});
+ document.querySelectorAll('[data-settle-debt]').forEach(b=>b.onclick=()=>{const d=S.debts.find(x=>x.id==b.dataset.settleDebt);if(d){d.paid=num(d.amt);save();render()}});
+ document.querySelectorAll('[data-del-debt]').forEach(b=>b.onclick=()=>{if(confirm('تحذف هاد السطر من الدفتر؟')){S.debts=S.debts.filter(d=>d.id!=b.dataset.delDebt);save();render()}})}
+
 $('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='hisab-alfalah-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('printBtn').onclick=()=>window.print();
 $('resetBtn').onclick=()=>{if(confirm('متأكد بغيتي تمسح كلشي؟')){localStorage.removeItem(KEY);location.reload()}};
