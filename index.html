@@ -32,7 +32,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <header>
 <h1>🌱 حساب الفلاح</h1>
 <p class="sub">اعرف التكاليف والربح قبل ما تبيع — بالدارجة، وبدرهم مغربي</p>
-<span class="badge">مواسم · مصاريف · أهداف الماء · بيع فعلي · سقي بالتنقيط</span>
+<span class="badge">مواسم · مصاريف · ماء · مقارنة عروض · بيع فعلي · دفتر الكريدي</span>
 </header>
 <nav class="no-print">
 <button data-tab="today" class="on">☀️ اليوم</button>
@@ -41,6 +41,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button data-tab="exp">🧾 المصاريف</button>
 <button data-tab="water">💧 الماء</button>
 <button data-tab="sales">🤝 البيع الفعلي</button>
+<button data-tab="offers">مقارنة العروض</button>
 <button data-tab="debts">دفتر الكريدي</button>
 <button data-tab="tasks">✅ مهام اليوم</button>
 </nav>
@@ -58,6 +59,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div class="stat"><span>من هدف الماء الشهري</span><b id="sWaterGoal">—</b></div>
 <div class="stat"><span>مهام اليوم</span><b id="sTasks">—</b></div>
 <div class="stat"><span>صافي البيع الفعلي (المجموع)</span><b id="sSalesNet">—</b></div>
+<div class="stat"><span>أحسن عرض شراء (صافي/كيلو)</span><b id="sBestOffer">—</b></div>
 <div class="stat"><span>ليا عند الناس (كريدي)</span><b id="sOwedToMe">—</b></div>
 <div class="stat"><span>عليا للناس (ديون)</span><b id="sIOwe">—</b></div>
 </div><p id="seasonToday" class="note"></p><p id="debtAlertToday" class="note"></p></div>
@@ -225,6 +227,29 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 </section>
 
 
+
+<section id="offers">
+<div class="card"><h2>مقارنة عروض المشترين قبل البيع</h2>
+<p class="note">أعلى ثمن للكيلو ماشي ديما هو الأحسن: العمولة والنقل وتأخير الخلاص كيبدلو الصافي. سجل عرض كل مشتري أو وسيط أو سوق، والتطبيق كيرتبهم بالصافي الحقيقي للكيلو ويقارنو مع ثمن التعادل، وكيبين ليك شحال غادي تربح إلا خديتي الأحسن بدل الأضعف.</p>
+<div class="two">
+<div><label>المشتري / الوسيط / السوق</label><input id="ofBuyer" type="text" placeholder="مثال: وسيط السوق الأسبوعي"></div>
+<div><label>الكمية اللي بغا يشري (كيلو)</label><input id="ofKg" type="number" min="0" inputmode="decimal"></div>
+<div><label>الثمن المعروض (درهم/كيلو)</label><input id="ofPrice" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label>عمولة السوق أو الوسيط (%)</label><input id="ofComm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="مثال: 5"></div>
+<div><label>النقل على حسابك (درهم)</label><input id="ofTrans" type="number" min="0" inputmode="decimal" placeholder="0 إلا النقل عليه"></div>
+<div><label>مصاريف أخرى (درهم)</label><input id="ofOther" type="number" min="0" inputmode="decimal" placeholder="تغليف، تحميل…"></div>
+<div><label>الخلاص بعد شحال من يوم؟</label><input id="ofDelay" type="number" min="0" inputmode="numeric" placeholder="0 = كاش في الحين"></div>
+<div><label>ملاحظة</label><input id="ofNote" type="text" placeholder="مثال: كيخلص نص دابا ونص من بعد"></div>
+</div><button class="btn no-print" id="addOffer">زيد عرض للمقارنة</button></div>
+<div class="card"><h3>الترتيب بالصافي الحقيقي</h3><div class="grid">
+<div class="stat"><span>أحسن عرض (صافي/كيلو)</span><b id="ofBest">—</b></div>
+<div class="stat"><span>الفرق بين الأحسن والأضعف</span><b id="ofSpread">—</b></div>
+<div class="stat"><span>ثمن التعادل (من الحاسبة)</span><b id="ofBreak">—</b></div>
+<div class="stat"><span>عدد العروض المسجلة</span><b id="ofCount">—</b></div>
+</div><p id="ofVerdict" class="note"></p>
+<div id="offerList" style="margin-top:12px"></div></div>
+</section>
+
 <section id="debts">
 <div class="card"><h2>دفتر الكريدي والديون</h2>
 <p class="note">الكريدي اللي ما مكتوبش كيتنسى وكيضيع. سجل هنا شكون خاصو يخلصك (مشتري، وسيط، جار) وشكون خاصك تخلصو (مول الأسمدة، البذور، النقل)، مع تاريخ الاستحقاق. التطبيق كيحسب الباقي وينبهك قبل ما يفوت الوقت.</p>
@@ -267,7 +292,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button class="btn alt" id="printBtn">🖨️ طباعة الملخص</button>
 <button class="btn danger" id="resetBtn">🗑️ مسح كلشي</button></div>
 </main>
-<footer>حساب الفلاح — النسخة الرابعة: دفتر الكريدي والديون 🇲🇦</footer>
+<footer>حساب الفلاح — النسخة الخامسة: مقارنة عروض المشترين 🇲🇦</footer>
 <script>
 const KEY='hisab-alfalah-v1';
 const presets={
@@ -284,6 +309,7 @@ if(!S)S={calc:Object.assign({},presets.tomato),water:[],tasks:[{id:Date.now(),te
 if(!Array.isArray(S.seasons))S.seasons=[];
 if(!Array.isArray(S.sales))S.sales=[];
 if(!Array.isArray(S.debts))S.debts=[];
+if(!Array.isArray(S.offers))S.offers=[];
 if(S.wGoalWeek===undefined)S.wGoalWeek='';
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
@@ -316,7 +342,7 @@ function render(){const r=calc(),d=decision(r);
  $('rMargin').textContent=isFinite(r.margin)?fmt(r.margin,1)+'٪':'—';$('rHa').textContent=isFinite(r.ha)?mad(r.ha):'—';
  $('scenarios').innerHTML=[-20,-10,0,10,20].map(pc=>{const p=num(S.calc.price)*(1+pc/100),pr=r.sell*p*r.commF-r.cost;
   return '<tr><td>'+fmt(p,2)+' درهم/كيلو ('+(pc>0?'+':'')+pc+'٪)</td><td class="'+(pr<0?'neg':'pos')+'">'+mad(pr)+'</td></tr>'}).join('');
- renderSeasons();renderWater();renderTasks();renderExp();renderSales(r);renderDebts()}
+ renderSeasons();renderWater();renderTasks();renderExp();renderSales(r);renderOffers(r);renderDebts()}
 const today=()=>new Date().toISOString().slice(0,10);
 const dayMs=86400000;
 const parseDay=s=>{const t=Date.parse((s||'')+'T00:00:00');return isFinite(t)?t:NaN};
@@ -515,6 +541,50 @@ function renderDebts(){const open=S.debts.filter(d=>debtLeft(d)>0);
   d.paid=num(d.paid)+amt;save();render()});
  document.querySelectorAll('[data-settle-debt]').forEach(b=>b.onclick=()=>{const d=S.debts.find(x=>x.id==b.dataset.settleDebt);if(d){d.paid=num(d.amt);save();render()}});
  document.querySelectorAll('[data-del-debt]').forEach(b=>b.onclick=()=>{if(confirm('تحذف هاد السطر من الدفتر؟')){S.debts=S.debts.filter(d=>d.id!=b.dataset.delDebt);save();render()}})}
+
+// OFFER-LOGIC-START
+function offerNet(o){const gross=num(o.kg)*num(o.price);const commAmt=gross*Math.min(num(o.comm),100)/100;
+ const net=gross-commAmt-num(o.trans)-num(o.other);
+ return{gross,commAmt,net,perKg:num(o.kg)>0?net/num(o.kg):NaN}}
+function rankOffers(list){return[...list].sort((a,b)=>offerNet(b).perKg-offerNet(a).perKg)}
+// OFFER-LOGIC-END
+$('addOffer').onclick=()=>{if(!$('ofBuyer').value.trim()){alert('كتب اسم المشتري أو السوق أولاً');return}
+ if(num($('ofKg').value)<=0||num($('ofPrice').value)<=0){alert('دخل الكمية والثمن المعروض');return}
+ S.offers.unshift({id:Date.now(),buyer:$('ofBuyer').value.trim(),kg:num($('ofKg').value),price:num($('ofPrice').value),comm:num($('ofComm').value),trans:num($('ofTrans').value),other:num($('ofOther').value),delay:num($('ofDelay').value),note:$('ofNote').value.trim()});
+ $('ofBuyer').value=$('ofKg').value=$('ofPrice').value=$('ofTrans').value=$('ofOther').value=$('ofDelay').value=$('ofNote').value='';save();render()};
+function renderOffers(r){const ranked=rankOffers(S.offers);
+ const best=ranked[0],worst=ranked[ranked.length-1];
+ $('ofCount').textContent=fmt(S.offers.length);
+ $('ofBreak').textContent=isFinite(r.br)?fmt(r.br,2)+' درهم/كيلو':'—';
+ $('ofBest').textContent=best?fmt(offerNet(best).perKg,2)+' درهم ('+best.buyer+')':'—';
+ $('sBestOffer').textContent=best?fmt(offerNet(best).perKg,2)+' درهم':'ما كاين عرض بعد';
+ if(ranked.length>=2){const diffKg=offerNet(best).perKg-offerNet(worst).perKg;
+  $('ofSpread').textContent=fmt(diffKg,2)+' درهم/كيلو · '+mad(diffKg*num(best.kg))+' على كمية الأحسن';
+  $('ofVerdict').textContent='الأحسن هو '+best.buyer+' بصافي '+fmt(offerNet(best).perKg,2)+' درهم/كيلو'
+   +(isFinite(r.br)?(offerNet(best).perKg>=r.br?' — فوق ثمن التعادل ('+fmt(r.br,2)+')، البيع بهاد العرض مغطي التكاليف المحسوبة.':' — ولكن تحت ثمن التعادل ('+fmt(r.br,2)+')، حتى الأحسن غادي يخسرك؛ تفاوض أو صبر إلا المحصول يتحمل.'):'')
+   +(num(best.delay)>0?' رد بالك: الخلاص بعد '+fmt(num(best.delay))+' يوم، ماشي كاش.':' الخلاص كاش.')
+   +' الفرق مع أضعف عرض ('+worst.buyer+') هو '+mad(diffKg*num(best.kg))+' على نفس الكمية — هادا هو ثمن المقارنة قبل البيع.'}
+ else if(best){$('ofSpread').textContent='زيد عرض ثاني باش يبان الفرق';
+  $('ofVerdict').textContent='عندك عرض واحد ('+best.buyer+'، صافي '+fmt(offerNet(best).perKg,2)+' درهم/كيلو). سول مشتري آخر على الأقل قبل ما تقرر — المقارنة هي اللي كتحميك من الوسيط.'}
+ else{$('ofSpread').textContent='—';
+  $('ofVerdict').textContent='سجل أول عرض، ومن بعد عرض ثاني، وغادي يبان الترتيب والفرق بالدرهم هنا.'}
+ $('offerList').innerHTML=ranked.length?ranked.map((o,i)=>{const n=offerNet(o);
+  const tag=isFinite(r.br)?(n.perKg>=r.br?' · فوق التعادل':' · تحت التعادل'):'';
+  const col=i===0?'#2e7d32':(isFinite(r.br)&&n.perKg<r.br?'#b71c1c':'#ef6c00');
+  return '<div class="item" style="display:block"><div class="season-head"><b>'+fmt(i+1)+'. '+esc(o.buyer)+' — صافي '+fmt(n.perKg,2)+' درهم/كيلو</b><span class="pill" style="background:'+col+'">'+(i===0?'الأحسن':fmt(n.perKg,2)+' درهم')+'</span></div>'
+  +'<small>'+fmt(num(o.kg))+' كيلو × '+fmt(num(o.price),2)+' درهم · خام '+mad(n.gross)+' · عمولة −'+mad(n.commAmt)+' · نقل ومصاريف −'+mad(num(o.trans)+num(o.other))
+  +' · <b>الصافي الكلي '+mad(n.net)+'</b>'+tag+' · '+(num(o.delay)>0?'الخلاص بعد '+fmt(num(o.delay))+' يوم':'كاش')+(o.note?' · '+esc(o.note):'')+'</small>'
+  +'<div class="two"><button class="btn small" data-accept-offer="'+o.id+'">قبلت هاد العرض</button><button class="btn danger small" data-del-offer="'+o.id+'">حذف العرض</button></div></div>'}).join('')
+  :'<p class="note">ما كاين حتى عرض مسجل بعد.</p>';
+ document.querySelectorAll('[data-del-offer]').forEach(b=>b.onclick=()=>{if(confirm('تحذف هاد العرض؟')){S.offers=S.offers.filter(o=>o.id!=b.dataset.delOffer);save();render()}});
+ document.querySelectorAll('[data-accept-offer]').forEach(b=>b.onclick=()=>{const o=S.offers.find(x=>x.id==b.dataset.acceptOffer);if(!o)return;
+  if(!confirm('تسجل بيعة فعلية بهاد العرض عند '+o.buyer+'؟'))return;
+  const n=offerNet(o);
+  S.sales.unshift({id:Date.now(),date:today(),buyer:o.buyer,kg:num(o.kg),price:num(o.price),comm:num(o.comm),trans:num(o.trans),other:num(o.other),note:'من مقارنة العروض'+(o.note?' · '+o.note:'')});
+  if(num(o.delay)>0){const due=new Date(Date.now()+num(o.delay)*dayMs).toISOString().slice(0,10);
+   S.debts.unshift({id:Date.now()+1,kind:'in',name:o.buyer,amt:Math.round(n.net*100)/100,paid:0,date:today(),due,note:'ثمن بيعة من مقارنة العروض، الخلاص بعد '+fmt(num(o.delay))+' يوم'})}
+  S.offers=S.offers.filter(x=>x.id!==o.id);save();render();
+  alert(num(o.delay)>0?'تسجلات البيعة في «البيع الفعلي» والصافي في «دفتر الكريدي» حتى يخلصك.':'تسجلات البيعة في «البيع الفعلي».')})}
 
 $('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='hisab-alfalah-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('printBtn').onclick=()=>window.print();
