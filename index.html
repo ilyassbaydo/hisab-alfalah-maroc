@@ -42,6 +42,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button data-tab="water">💧 الماء</button>
 <button data-tab="sales">🤝 البيع الفعلي</button>
 <button data-tab="offers">مقارنة العروض</button>
+<button data-tab="stock">مخزن المحصول</button>
 <button data-tab="debts">دفتر الكريدي</button>
 <button data-tab="tasks">✅ مهام اليوم</button>
 </nav>
@@ -62,7 +63,8 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div class="stat"><span>أحسن عرض شراء (صافي/كيلو)</span><b id="sBestOffer">—</b></div>
 <div class="stat"><span>ليا عند الناس (كريدي)</span><b id="sOwedToMe">—</b></div>
 <div class="stat"><span>عليا للناس (ديون)</span><b id="sIOwe">—</b></div>
-</div><p id="seasonToday" class="note"></p><p id="debtAlertToday" class="note"></p></div>
+<div class="stat"><span>قيمة المخزون الباقي</span><b id="sStock">—</b></div>
+</div><p id="seasonToday" class="note"></p><p id="debtAlertToday" class="note"></p><p id="stockAlertToday" class="note"></p></div>
 <div class="card"><h2>قبل ما تقرر اليوم</h2><ul class="tips">
 <li>قارن الثمن مع ثمن التعادل، ماشي غير مع ثمن السوق.</li>
 <li>سول على الأقل جوج مشترين قبل ما تبيع.</li>
@@ -250,6 +252,26 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <div id="offerList" style="margin-top:12px"></div></div>
 </section>
 
+<section id="stock">
+<div class="card"><h2>مخزن المحصول بعد الحصاد</h2>
+<p class="note">المحصول اللي كيبقى في المخزن كينقص بلا ما تحس: تعفن، جفاف ونقص الوزن، حشرات. سجل كل دفعة دخلت للمخزن، وكل مرة تبيع أو تستعمل أو يضيع منها شي حاجة سجلها، والتطبيق كيحسب ليك شحال بقى بالضبط، وشحال ضاع بالكيلو وبالدرهم، وشحال من يوم وهي مخزنة — باش تقرر تبيع قبل ما يكبر الضياع.</p>
+<div class="two">
+<div><label>المحصول</label><input id="stCrop" type="text" placeholder="مثال: بطاطس"></div>
+<div><label>الكمية اللي دخلت للمخزن (كيلو)</label><input id="stKg" type="number" min="0" inputmode="decimal"></div>
+<div><label>تاريخ الدخول للمخزن</label><input id="stDate" type="date"></div>
+<div><label>فين مخزن؟</label><input id="stPlace" type="text" placeholder="مثال: مخزن الدار / غرفة باردة"></div>
+<div><label>الثمن اللي كتوقع تبيع بيه (درهم/كيلو)</label><input id="stPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="للحساب قيمة الباقي والضياع"></div>
+<div><label>ملاحظة</label><input id="stNote" type="text" placeholder="مثال: صنف كيتحمل التخزين"></div>
+</div><button class="btn no-print" id="addStock">زيد دفعة للمخزن</button></div>
+<div class="card"><h3>حالة المخزن</h3><div class="grid">
+<div class="stat"><span>الباقي في المخزن</span><b id="stLeft">—</b></div>
+<div class="stat"><span>قيمة الباقي بالثمن المتوقع</span><b id="stLeftVal">—</b></div>
+<div class="stat"><span>مجموع الضياع في التخزين</span><b id="stLoss">—</b></div>
+<div class="stat"><span>قيمة الضياع</span><b id="stLossVal">—</b></div>
+</div><p id="stVerdict" class="note"></p>
+<div id="stockList" style="margin-top:12px"></div></div>
+</section>
+
 <section id="debts">
 <div class="card"><h2>دفتر الكريدي والديون</h2>
 <p class="note">الكريدي اللي ما مكتوبش كيتنسى وكيضيع. سجل هنا شكون خاصو يخلصك (مشتري، وسيط، جار) وشكون خاصك تخلصو (مول الأسمدة، البذور، النقل)، مع تاريخ الاستحقاق. التطبيق كيحسب الباقي وينبهك قبل ما يفوت الوقت.</p>
@@ -292,7 +314,7 @@ progress{width:100%;height:18px}.tips li{margin:9px 0;line-height:1.8}.presets{d
 <button class="btn alt" id="printBtn">🖨️ طباعة الملخص</button>
 <button class="btn danger" id="resetBtn">🗑️ مسح كلشي</button></div>
 </main>
-<footer>حساب الفلاح — النسخة الخامسة: مقارنة عروض المشترين 🇲🇦</footer>
+<footer>حساب الفلاح — النسخة السادسة: مخزن المحصول والضياع في التخزين 🇲🇦</footer>
 <script>
 const KEY='hisab-alfalah-v1';
 const presets={
@@ -310,6 +332,7 @@ if(!Array.isArray(S.seasons))S.seasons=[];
 if(!Array.isArray(S.sales))S.sales=[];
 if(!Array.isArray(S.debts))S.debts=[];
 if(!Array.isArray(S.offers))S.offers=[];
+if(!Array.isArray(S.stock))S.stock=[];
 if(S.wGoalWeek===undefined)S.wGoalWeek='';
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
@@ -342,11 +365,11 @@ function render(){const r=calc(),d=decision(r);
  $('rMargin').textContent=isFinite(r.margin)?fmt(r.margin,1)+'٪':'—';$('rHa').textContent=isFinite(r.ha)?mad(r.ha):'—';
  $('scenarios').innerHTML=[-20,-10,0,10,20].map(pc=>{const p=num(S.calc.price)*(1+pc/100),pr=r.sell*p*r.commF-r.cost;
   return '<tr><td>'+fmt(p,2)+' درهم/كيلو ('+(pc>0?'+':'')+pc+'٪)</td><td class="'+(pr<0?'neg':'pos')+'">'+mad(pr)+'</td></tr>'}).join('');
- renderSeasons();renderWater();renderTasks();renderExp();renderSales(r);renderOffers(r);renderDebts()}
+ renderSeasons();renderWater();renderTasks();renderExp();renderSales(r);renderOffers(r);renderStock(r);renderDebts()}
 const today=()=>new Date().toISOString().slice(0,10);
 const dayMs=86400000;
 const parseDay=s=>{const t=Date.parse((s||'')+'T00:00:00');return isFinite(t)?t:NaN};
-$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();$('saDate').value=today();$('dbDate').value=today();
+$('wDate').value=today();$('eDate').value=today();$('seStart').value=today();$('saDate').value=today();$('dbDate').value=today();$('stDate').value=today();
 $('seEnd').value=new Date(Date.now()+90*dayMs).toISOString().slice(0,10);
 document.querySelectorAll('[data-season-template]').forEach(b=>b.onclick=()=>{const y=new Date().getFullYear();
  const t={autumn:['موسم الخريف والشتاء '+y+'-'+(y+1),y+'-10-01',(y+1)+'-05-31'],spring:['موسم الربيع '+(y+1),(y+1)+'-02-01',(y+1)+'-07-31'],summer:['موسم الصيف '+(y+1),(y+1)+'-04-01',(y+1)+'-09-30']}[b.dataset.seasonTemplate];
@@ -585,6 +608,87 @@ function renderOffers(r){const ranked=rankOffers(S.offers);
    S.debts.unshift({id:Date.now()+1,kind:'in',name:o.buyer,amt:Math.round(n.net*100)/100,paid:0,date:today(),due,note:'ثمن بيعة من مقارنة العروض، الخلاص بعد '+fmt(num(o.delay))+' يوم'})}
   S.offers=S.offers.filter(x=>x.id!==o.id);save();render();
   alert(num(o.delay)>0?'تسجلات البيعة في «البيع الفعلي» والصافي في «دفتر الكريدي» حتى يخلصك.':'تسجلات البيعة في «البيع الفعلي».')})}
+
+// STOCK-LOGIC-START
+function stockInfo(lot){const moves=Array.isArray(lot.moves)?lot.moves:[];
+ const sum=t=>moves.filter(m=>m.type===t).reduce((a,m)=>a+num(m.kg),0);
+ const kgIn=num(lot.kgIn),sold=sum('sell'),used=sum('use'),lost=sum('loss');
+ const left=Math.max(0,kgIn-sold-used-lost);
+ const lossPct=kgIn>0?lost/kgIn*100:0;
+ return{kgIn,sold,used,lost,left,lossPct,
+  leftValue:left*num(lot.price),lossValue:lost*num(lot.price)}}
+// STOCK-LOGIC-END
+$('addStock').onclick=()=>{if(!$('stCrop').value.trim()){alert('كتب اسم المحصول أولاً');return}
+ if(num($('stKg').value)<=0){alert('دخل الكمية اللي دخلت للمخزن بالكيلو');return}
+ S.stock.unshift({id:Date.now(),crop:$('stCrop').value.trim(),kgIn:num($('stKg').value),
+  date:$('stDate').value||today(),place:$('stPlace').value.trim(),
+  price:num($('stPrice').value),note:$('stNote').value.trim(),moves:[]});
+ $('stKg').value=$('stNote').value='';save();render()};
+function renderStock(r){const lots=S.stock.map(l=>({l,i:stockInfo(l)}));
+ const leftKg=lots.reduce((a,x)=>a+x.i.left,0);
+ const leftVal=lots.reduce((a,x)=>a+x.i.leftValue,0);
+ const lostKg=lots.reduce((a,x)=>a+x.i.lost,0);
+ const lostVal=lots.reduce((a,x)=>a+x.i.lossValue,0);
+ const inKg=lots.reduce((a,x)=>a+x.i.kgIn,0);
+ $('stLeft').textContent=lots.length?fmt(leftKg)+' كيلو':'—';
+ $('stLeftVal').textContent=lots.length?mad(leftVal):'—';
+ $('stLoss').textContent=lots.length?fmt(lostKg)+' كيلو ('+fmt(inKg>0?lostKg/inKg*100:0,1)+'٪ من اللي دخل)':'—';
+ $('stLossVal').textContent=lots.length?mad(lostVal):'—';
+ $('sStock').textContent=lots.length?mad(leftVal)+' ('+fmt(leftKg)+' كيلو)':'ما كاين مخزون بعد';
+ const warn=lots.filter(x=>x.i.left>0&&(x.i.lossPct>=10||(parseDay(today())-parseDay(x.l.date))/dayMs>=60));
+ $('stockAlertToday').textContent=warn.length
+  ?'رد بالك على المخزن: '+warn.map(x=>x.l.crop+' (بقى '+fmt(x.i.left)+' كيلو، ضاع '+fmt(x.i.lossPct,1)+'٪، مخزن من '+fmt(Math.max(0,Math.round((parseDay(today())-parseDay(x.l.date))/dayMs)))+' يوم)').join('، ')+' — قلب السلعة وفكر في البيع قبل ما يكبر الضياع.'
+  :'';
+ $('stVerdict').textContent=!lots.length
+  ?'سجل أول دفعة دخلت للمخزن بعد الحصاد، ومن بعد سجل كل بيع أو ضياع منها.'
+  :(lostKg>0?'ضاع ليك '+fmt(lostKg)+' كيلو في التخزين حتى دابا، قيمتهم '+mad(lostVal)+' بالثمن المتوقع. إلا الضياع كيكبر، البيع بكري ولو بثمن أقل شوية يقدر يكون أرخص من الانتظار.'
+   :'ما تسجل حتى ضياع بعد — قلب المخزن مرة مرة وسجل أي نقص كتلقاه، باش الرقم يبقى صحيح.');
+ $('stockList').innerHTML=lots.length?lots.map(x=>{const l=x.l,i=x.i;
+  const days=Math.max(0,Math.round((parseDay(today())-parseDay(l.date))/dayMs));
+  const col=i.left<=0?'#9e9e9e':(i.lossPct>=10?'#b71c1c':(days>=60?'#ef6c00':'#2e7d32'));
+  const tag=i.left<=0?'سالات':(i.lossPct>=10?'ضياع كبير':(days>=60?'مخزنة بزاف':'باقية'));
+  const moves=(Array.isArray(l.moves)?l.moves:[]).slice(0,6).map(m=>
+   '<small>'+esc(m.date)+' · '+({sell:'تباع',use:'تستعمل',loss:'ضاع'}[m.type]||m.type)+' '+fmt(num(m.kg))+' كيلو'
+   +(m.type==='sell'&&num(m.price)>0?' بـ '+fmt(num(m.price),2)+' درهم/كيلو':'')
+   +(m.reason?' · '+esc(m.reason):'')+'</small>').join('<br>');
+  return '<div class="item" style="display:block"><div class="season-head"><b>'+esc(l.crop)+' — بقى '+fmt(i.left)+' كيلو</b>'
+  +'<span class="pill" style="background:'+col+'">'+tag+'</span></div>'
+  +'<small>دخل '+fmt(i.kgIn)+' كيلو نهار '+esc(l.date)+' ('+fmt(days)+' يوم في المخزن)'
+  +(l.place?' · '+esc(l.place):'')+' · تباع '+fmt(i.sold)+' · تستعمل '+fmt(i.used)
+  +' · ضاع '+fmt(i.lost)+' كيلو ('+fmt(i.lossPct,1)+'٪، '+mad(i.lossValue)+')'
+  +(num(l.price)>0?' · قيمة الباقي '+mad(i.leftValue)+' بـ '+fmt(num(l.price),2)+' درهم/كيلو':'')
+  +(l.note?' · '+esc(l.note):'')+'</small>'
+  +(moves?'<div style="margin-top:6px">'+moves+'</div>':'')
+  +(i.left>0?'<div class="two" style="margin-top:8px">'
+   +'<div><label>الكمية (كيلو)</label><input type="number" min="0" inputmode="decimal" id="mvKg-'+l.id+'"></div>'
+   +'<div><label>ثمن البيع (درهم/كيلو، غير للبيع)</label><input type="number" min="0" step="0.01" inputmode="decimal" id="mvPrice-'+l.id+'"></div>'
+   +'<div><label>سبب الضياع (غير للضياع)</label><select id="mvReason-'+l.id+'"><option>تعفن</option><option>جفاف ونقص الوزن</option><option>حشرات أو قوارض</option><option>أخرى</option></select></div>'
+   +'</div><div class="two">'
+   +'<button class="btn small" data-stock-move="sell:'+l.id+'">بعت من المخزن</button>'
+   +'<button class="btn small alt" data-stock-move="use:'+l.id+'">استعملت</button>'
+   +'<button class="btn small alt" data-stock-move="loss:'+l.id+'">سجل ضياع</button>'
+   +'<button class="btn danger small" data-del-stock="'+l.id+'">حذف الدفعة</button></div>'
+   :'<div class="two" style="margin-top:8px"><button class="btn danger small" data-del-stock="'+l.id+'">حذف الدفعة</button></div>')
+  +'</div>'}).join('')
+  :'<p class="note">ما كاينة حتى دفعة في المخزن بعد.</p>';
+ document.querySelectorAll('[data-del-stock]').forEach(b=>b.onclick=()=>{
+  if(confirm('تحذف هاد الدفعة من المخزن؟')){S.stock=S.stock.filter(l=>l.id!=b.dataset.delStock);save();render()}});
+ document.querySelectorAll('[data-stock-move]').forEach(b=>b.onclick=()=>{
+  const[type,id]=b.dataset.stockMove.split(':');
+  const lot=S.stock.find(l=>l.id==id);if(!lot)return;
+  const kg=num($('mvKg-'+id).value);
+  if(kg<=0){alert('دخل الكمية بالكيلو أولاً');return}
+  const left=stockInfo(lot).left;
+  if(kg>left){alert('الكمية أكبر من الباقي في المخزن ('+fmt(left)+' كيلو)');return}
+  const price=num($('mvPrice-'+id).value);
+  if(type==='sell'&&price<=0){alert('دخل ثمن البيع للكيلو باش تتسجل البيعة');return}
+  if(!Array.isArray(lot.moves))lot.moves=[];
+  lot.moves.unshift({id:Date.now(),date:today(),type,kg,price:type==='sell'?price:0,
+   reason:type==='loss'?$('mvReason-'+id).value:''});
+  if(type==='sell'){S.sales.unshift({id:Date.now()+1,date:today(),buyer:'من المخزن — '+lot.crop,
+   kg,price,comm:0,trans:0,other:0,note:'بيعة من مخزن المحصول'})}
+  save();render();
+  if(type==='sell')alert('تسجلات البيعة في «البيع الفعلي» ونقصات من المخزن. إلا كانت عمولة أو نقل، زيدها في سطر البيعة.')})}
 
 $('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='hisab-alfalah-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('printBtn').onclick=()=>window.print();
